@@ -182,6 +182,849 @@ const TRANSLATIONS = {
     footerDescriptor:'フォトグラフィーポートフォリオ',rights:'無断転載を禁じます',noPhotos:'このアルバムにはまだ写真がありません。',resetFilter:'絞り込みを解除',addAlbum:'+ アルバムを追加',editProfile:'プロフィールを編集 ↗',editAlbum:'アルバムを編集',addPhoto:'+ 写真を追加',editSite:'サイトを編集',viewMoreAlbums:'すべてのアルバム',collapseAlbums:'閉じる',albumFootnote:'美しさはその合間にある',searchPlaceholder:'アルバムやカテゴリを検索…',instagramLabel:'インスタグラム',viewPhoto:'写真を見る',deleteAlbum:'削除',editPhoto:'編集',deletePhoto:'削除'
   }
 };
+
+/* Revisi 10: UI strings (separate from user-authored content translations). */
+const ADMIN_LOCALE = {
+ "en": {
+  "PRIVATE ACCESS": "PRIVATE ACCESS",
+  "ADMIN LOGIN": "ADMIN LOGIN",
+  "Masuk menggunakan akun Email/Password yang telah dibuat di Firebase Authentication.": "Sign in using the email and password registered in Firebase Authentication.",
+  "Mode demo aktif. Lengkapi konfigurasi Firebase pada": "Demo mode is active. Complete the Firebase configuration in",
+  "untuk mengaktifkan login.": "to enable sign-in.",
+  "Email": "Email",
+  "Password": "Password",
+  "MASUK": "SIGN IN",
+  "EDITOR · GLOBAL SETTINGS": "EDITOR · GLOBAL SETTINGS",
+  "EDIT HEADER & STORY": "EDIT SITE SETTINGS",
+  "HERO / LANGUAGE SETTINGS": "HERO / LANGUAGE SETTINGS",
+  "Auto slide (detik, 0 = OFF)": "Auto slide (seconds; 0 = OFF)",
+  "Bahasa default website": "Default website language",
+  "Edit teks untuk bahasa": "Edit content in language",
+  "Ubah bahasa di sini untuk mengisi judul/bio/deskripsi per bahasa. URL gambar dan nama brand digunakan bersama.": "Select a language to edit titles, bio and descriptions. Image URLs and brand name are shared.",
+  "APPEARANCE · ACCENT COLOR": "APPEARANCE · ACCENT COLOR",
+  "Custom color": "Custom color",
+  "Kode warna HEX": "HEX color code",
+  "RESET COLOR ↺": "RESET COLOR ↺",
+  "Warna background dan tulisan tetap dark navy / putih. Hanya aksen, garis, ikon, outline, tombol, dan hover yang berubah.": "The navy background and white text stay unchanged. Only accents, lines, icons, outlines, buttons and hover colors change.",
+  "TYPOGRAPHY · LIVE PREVIEW": "TYPOGRAPHY · LIVE PREVIEW",
+  "Small Label": "Small Label",
+  "Body / Description": "Body / Description",
+  "Menu / Navigation": "Menu / Navigation",
+  "Button": "Button",
+  "Album Title": "Album Title",
+  "Section Heading": "Section Heading",
+  "Hero Headline": "Hero Headline",
+  "Showcase Headline": "Showcase Headline",
+  "Contact Headline": "Contact Headline",
+  "RESET TYPOGRAPHY ↺": "RESET TYPOGRAPHY ↺",
+  "AMBIENT MUSIC · SINGLE TRACK": "AMBIENT MUSIC · SINGLE TRACK",
+  "Aktifkan musik ambient di navbar (default mencoba ON)": "Enable navbar ambient music (autoplay attempted by default)",
+  "Public URL file musik (MP3 / audio)": "Public music file URL (MP3 / audio)",
+  "Volume default": "Default volume",
+  "Gunakan musik milik sendiri atau dengan izin publik. Saat website dibuka, musik otomatis dicoba dalam batas kebijakan browser. Jika diblokir, klik ikon nada untuk memainkan. Pilihan OFF pengunjung akan diingat; tanpa player/playlist.": "Use music you own or are licensed to play. The site attempts autoplay where browsers permit it. If blocked, music can start after a user interaction. Visitors’ OFF preference is remembered. No player or playlist.",
+  "WEBSITE LABELS · EDITABLE FOR 3 LANGUAGES": "WEBSITE LABELS · THREE LANGUAGES",
+  "Bahasa teks website": "Website content language",
+  "Atur teks menu, tombol, judul section, kontak, footer, dan galeri. Konten hero/album/foto tetap diedit di editor masing-masing.": "Edit menu items, buttons, section headings, contact, footer and gallery labels. Hero, album and photo content are edited in their own editors.",
+  "Nama brand": "Brand name",
+  "Tagline brand": "Brand tagline",
+  "Email kontak": "Contact email",
+  "URL Instagram": "Instagram URL",
+  "PROFIL FOTOGRAFER · BAGIAN RINGKAS DI BAWAH HERO": "PHOTOGRAPHER PROFILE · BELOW HERO",
+  "Nama fotografer": "Photographer name",
+  "Profesi / tagline singkat": "Profession / short tagline",
+  "Bio singkat (maksimal 160 karakter)": "Short bio (max. 160 characters)",
+  "URL foto profil (unggah dahulu ke ImageKit)": "Profile photo URL (upload to ImageKit first)",
+  "PREVIEW": "PREVIEW",
+  "Tempel URL ImageKit untuk memeriksa gambar.": "Paste an ImageKit URL to check the image.",
+  "BUKA FOTO ASLI ↗": "OPEN ORIGINAL PHOTO ↗",
+  "Foto akan tampil dalam lingkaran 140px (desktop) / 116px (HP). Gunakan URL publik asli dari ImageKit; website mengutamakan URL asli, dengan alternatif otomatis jika diperlukan.": "Profile photo displays in a 140px circle on desktop and 116px on mobile. Use the original public ImageKit URL; alternatives are tried if necessary.",
+  "FEATURED STORY & KONTAK": "FEATURED SHOWCASE & CONTACT",
+  "Label kecil section story": "Story section small label",
+  "Judul story (gunakan Enter untuk baris baru)": "Story headline (Enter for a new line)",
+  "Deskripsi story": "Story description",
+  "URL gambar background story": "Story background image URL",
+  "URL thumbnail story 1": "Story thumbnail 1 URL",
+  "URL thumbnail story 2": "Story thumbnail 2 URL",
+  "Keterangan pendek story": "Short story introduction",
+  "BATAL": "CANCEL",
+  "SIMPAN PERUBAHAN ↗": "SAVE CHANGES ↗",
+  "EDITOR · HERO SLIDE": "EDITOR · HERO HIGHLIGHT",
+  "EDIT HIGHLIGHT": "EDIT HIGHLIGHT",
+  "TAMBAH HIGHLIGHT": "ADD HIGHLIGHT",
+  "Edit teks highlight untuk bahasa": "Highlight content language",
+  "Headline dan deskripsi dapat berbeda per bahasa. Background tetap satu URL untuk semua bahasa.": "Headlines and descriptions can differ by language. The background image URL is shared.",
+  "Label di navigasi kanan": "Right navigation label",
+  "Label kecil di atas headline": "Small label above headline",
+  "Headline besar (gunakan Enter untuk 2 baris)": "Main headline (Enter for a second line)",
+  "Deskripsi hero": "Hero description",
+  "URL gambar hero / background": "Hero background image URL",
+  "Judul kartu ringkas": "Short highlight title",
+  "Subteks kartu ringkas": "Short highlight description",
+  "HAPUS HIGHLIGHT": "DELETE HIGHLIGHT",
+  "SIMPAN HIGHLIGHT ↗": "SAVE HIGHLIGHT ↗",
+  "EDITOR · COLLECTION": "EDITOR · COLLECTION",
+  "EDIT ALBUM": "EDIT ALBUM",
+  "TAMBAH ALBUM": "ADD ALBUM",
+  "Bahasa judul & deskripsi album": "Album title & description language",
+  "Isi judul dan deskripsi secara manual untuk setiap bahasa; kategori dan URL gambar digunakan bersama.": "Write a title and description for each language. Category and image URL are shared.",
+  "Judul album": "Album title",
+  "Kategori": "Category",
+  "Urutan tampilan": "Display order",
+  "Deskripsi singkat": "Short description",
+  "URL cover dari ImageKit / HTTPS lainnya": "Cover URL from ImageKit or another HTTPS host",
+  "SIMPAN ALBUM ↗": "SAVE ALBUM ↗",
+  "EDITOR · PHOTO": "EDITOR · PHOTO",
+  "EDIT FOTO": "EDIT PHOTO",
+  "TAMBAH FOTO": "ADD PHOTO",
+  "Bahasa judul & deskripsi foto": "Photo title & description language",
+  "Judul dan cerita foto dapat diedit per bahasa. EXIF serta URL foto tetap sama.": "Photo titles and captions can differ by language. EXIF and image URLs are shared.",
+  "Cara menambahkan: upload file terlebih dahulu di": "To add a photo, upload it to",
+  "ImageKit Media Library ↗": "ImageKit Media Library ↗",
+  ", salin URL publik foto, lalu tempel di kolom berikut. Website tidak mengunggah file langsung.": ", copy its public URL and paste it below. The site does not upload files directly.",
+  "URL foto ImageKit / HTTPS lainnya": "Image URL from ImageKit or another HTTPS host",
+  "Judul foto": "Photo title",
+  "Kategori foto": "Photo category",
+  "Deskripsi / cerita foto": "Photo description / story",
+  "METADATA EXIF (OPSIONAL, DIISI MANUAL)": "EXIF METADATA (OPTIONAL, ENTER MANUALLY)",
+  "Kamera": "Camera",
+  "Lensa": "Lens",
+  "Focal length": "Focal length",
+  "Shutter speed": "Shutter speed",
+  "Aperture": "Aperture",
+  "ISO": "ISO",
+  "SIMPAN FOTO ↗": "SAVE PHOTO ↗",
+  "ADMIN MODE": "ADMIN MODE",
+  "EDIT SITE": "EDIT SITE",
+  "+ ALBUM": "+ ALBUM",
+  "+ HIGHLIGHT": "+ HIGHLIGHT",
+  "IMPORT DEMO": "IMPORT DEMO",
+  "LOGOUT ↗": "LOG OUT ↗",
+  "PHOTO ALBUM": "PHOTO ALBUM",
+  "ALBUM TITLE": "ALBUM TITLE",
+  "+ TAMBAH FOTO": "+ ADD PHOTO",
+  "Album ini belum memiliki foto.": "There are no photos in this album yet.",
+  "NAVBAR": "NAVBAR",
+  "PROFILE & ALBUMS": "PROFILE & ALBUMS",
+  "SHOWCASE & CONTACT": "SHOWCASE & CONTACT",
+  "GALERI & TOMBOL": "GALLERY & BUTTONS",
+  "Home menu": "Home menu",
+  "Albums menu": "Albums menu",
+  "About menu": "About menu",
+  "Contact menu": "Contact menu",
+  "Label highlight kanan": "Right highlight heading",
+  "Scroll label": "Scroll label",
+  "Label profil": "Profile label",
+  "Label di atas Selected Albums": "Label above Selected Albums",
+  "Judul album - kata pertama": "Album heading — first word",
+  "Judul album - kata kedua": "Album heading — second word",
+  "Subjudul album": "Album subtitle",
+  "Label setiap kartu highlight": "Highlight card label",
+  "Tombol buka semua album": "Expand albums button",
+  "Tombol collapse": "Collapse button",
+  "Tombol Load More": "Load More button",
+  "Catatan bawah album": "Album footer text",
+  "Semua kategori": "All categories",
+  "Jumlah album (gunakan {shown} dan {total})": "Album count (use {shown} and {total})",
+  "Judul album kosong": "No-results heading",
+  "Deskripsi album kosong": "No-results description",
+  "Tombol reset filter": "Reset filter button",
+  "Placeholder pencarian": "Search placeholder",
+  "Tombol showcase": "Showcase button",
+  "Label contact": "Contact label",
+  "Deskripsi contact": "Contact description",
+  "Tombol email": "Email button",
+  "Label Instagram": "Instagram label",
+  "Deskripsi footer": "Footer description",
+  "Teks copyright": "Copyright text",
+  "Singular foto": "Singular photo label",
+  "Plural foto": "Plural photo label",
+  "Keterangan jika tidak ada EXIF": "No EXIF message",
+  "Album tanpa foto": "Empty album text",
+  "Label album demo": "Demo album label",
+  "Tombol edit profil": "Edit profile button",
+  "Tombol edit album": "Edit album button",
+  "Tombol tambah album": "Add album button",
+  "Tombol tambah foto": "Add photo button",
+  "Tombol tambah highlight": "Add highlight button",
+  "Tombol edit site": "Edit site button",
+  "Teks hover foto": "View photo hover text",
+  "Tombol hapus album": "Delete album button",
+  "Tombol edit foto": "Edit photo button",
+  "Tombol hapus foto": "Delete photo button",
+  "Akun ini tidak diizinkan mengedit.": "This account is not authorized to edit.",
+  "Autentikasi bermasalah:": "Authentication error:",
+  "Gagal membaca site_settings:": "Unable to load site settings:",
+  "Gagal membaca albums:": "Unable to load albums:",
+  "Email atau password salah.": "Incorrect email or password.",
+  "Format email tidak valid.": "Invalid email address.",
+  "Terlalu banyak percobaan login. Coba kembali nanti.": "Too many sign-in attempts. Please try again later.",
+  "Koneksi ke Firebase terputus.": "Firebase connection failed.",
+  "Akses ditolak oleh Firestore Security Rules.": "Access denied by Firestore Security Rules.",
+  "Layanan Firestore tidak tersedia. Periksa koneksi.": "Firestore is unavailable. Check your connection.",
+  "Terjadi kesalahan tak dikenal.": "An unexpected error occurred.",
+  "Silakan login dengan akun admin Firebase yang berwenang.": "Sign in with an authorized Firebase admin account.",
+  "Firebase belum dikonfigurasi. Isi firebaseConfig dalam app.js.": "Firebase is not configured. Fill in firebaseConfig in app.js.",
+  "UID akun ini tidak diizinkan sebagai admin.": "This account UID is not authorized as admin.",
+  "Login berhasil. Mode admin aktif.": "Signed in successfully. Admin mode is active.",
+  "Anda sudah logout. Tampilan pengunjung aktif.": "Signed out. Visitor view is active.",
+  "URL HTTPS tidak valid:": "Invalid HTTPS URL:",
+  "URL Instagram harus HTTPS.": "Instagram URL must use HTTPS.",
+  "URL musik harus HTTPS.": "Music URL must use HTTPS.",
+  "Aktifkan musik hanya setelah mengisi URL audio publik.": "Enter a public audio URL before enabling music.",
+  "Teks, tipografi, tema, musik, dan pengaturan website berhasil disimpan.": "Website text, typography, theme and music settings saved.",
+  "URL background hero harus HTTPS.": "Hero background URL must use HTTPS.",
+  "Isi label, judul hero, dan judul kartu.": "Enter a label and hero and highlight titles.",
+  "Hapus highlight": "Delete highlight",
+  "Cover album harus menggunakan URL HTTPS.": "Album cover URL must use HTTPS.",
+  "Judul dan kategori album wajib diisi.": "Album title and category are required.",
+  "Album berhasil diperbarui.": "Album updated successfully.",
+  "Album berhasil ditambahkan.": "Album added successfully.",
+  "Hapus album": "Delete album",
+  "beserta seluruh referensi fotonya? URL asli di ImageKit tidak akan terhapus.": "and all its photo references? Original ImageKit files will not be deleted.",
+  "Album dihapus dari Firestore. File ImageKit tidak terpengaruh.": "Album deleted from Firestore. ImageKit files are unaffected.",
+  "Album tidak ditemukan.": "Album not found.",
+  "URL foto harus HTTPS.": "Photo URL must use HTTPS.",
+  "Judul foto wajib diisi.": "Photo title is required.",
+  "Foto berhasil diperbarui.": "Photo updated successfully.",
+  "Foto berhasil ditambahkan ke album.": "Photo added to album.",
+  "Hapus referensi foto": "Delete photo reference",
+  "Foto dihapus dari album. File di ImageKit tidak dihapus.": "Photo removed from album. The ImageKit file remains unchanged.",
+  "Import hanya tersedia saat koleksi albums kosong.": "Import is only available when the albums collection is empty.",
+  "Publikasikan 4 album demo dan pengaturan halaman awal ke Firestore? Data akan dapat diedit setelah import.": "Publish four demo albums and initial settings to Firestore? You can edit them after import.",
+  "Empat album demo berhasil dipublikasikan ke Firestore.": "Four demo albums published to Firestore.",
+  "Browser memerlukan klik untuk memutar musik.": "The browser requires a user interaction to play music.",
+  "Musik tidak dapat diputar. Periksa URL MP3 publik.": "Unable to play music. Check the public MP3 URL.",
+  "Audio tidak dapat dimuat. Periksa URL soundtrack.": "Unable to load audio. Check the soundtrack URL.",
+  "URL tidak valid. Gunakan URL HTTPS publik.": "Invalid URL. Use a public HTTPS URL.",
+  "Memeriksa gambar...": "Checking image…",
+  "Gagal dimuat. Periksa URL asli, izin publik, dan batas ImageKit.": "Image failed to load. Check the original URL, public access and ImageKit limits.",
+  "✓ Gambar asli berhasil dimuat.": "✓ Original image loaded.",
+  "✓ Gambar berhasil dimuat dari URL alternatif.": "✓ Image loaded from an alternative URL.",
+  "Login admin": "Admin sign-in",
+  "Tutup": "Close",
+  "Tutup foto": "Close photo",
+  "Tutup galeri": "Close gallery",
+  "Pratinjau foto layar penuh": "Fullscreen photo preview",
+  "Pilih warna aksen": "Choose an accent color",
+  "Cari dan filter album": "Search and filter albums",
+  "Buka menu": "Open menu",
+  "Pilih sorotan foto": "Choose a featured highlight",
+  "Previous highlights": "Previous highlights",
+  "Next highlights": "Next highlights",
+  "Scroll highlights with mouse wheel": "Scroll highlights using the mouse wheel",
+  "Swipe or scroll to view highlights": "Swipe or scroll through highlights",
+  "Previous album": "Previous album",
+  "Next album": "Next album",
+  "Perkecil foto": "Zoom out",
+  "Perbesar foto": "Zoom in",
+  "Tampilkan seluruh foto": "Fit entire photo",
+  "Cari album, kategori, cerita...": "Search albums, categories, stories…",
+  "Nama Anda": "Your name",
+  "Ceritakan gaya dan fokus fotografi Anda secara singkat.": "Briefly describe your photography style and focus.",
+  "You are here": "You are here",
+  "Loading portfolio…": "Loading portfolio…",
+  "RELOAD ↗": "RELOAD ↗",
+  "Select a language to edit content": "Select a language to edit content"
+ },
+ "id": {
+  "PRIVATE ACCESS": "AKSES PRIVAT",
+  "ADMIN LOGIN": "LOGIN ADMIN",
+  "Masuk menggunakan akun Email/Password yang telah dibuat di Firebase Authentication.": "Masuk menggunakan akun Email/Password yang telah dibuat di Firebase Authentication.",
+  "Mode demo aktif. Lengkapi konfigurasi Firebase pada": "Mode demo aktif. Lengkapi konfigurasi Firebase pada",
+  "untuk mengaktifkan login.": "untuk mengaktifkan login.",
+  "Email": "Email",
+  "Password": "Kata sandi",
+  "MASUK": "MASUK",
+  "EDITOR · GLOBAL SETTINGS": "EDITOR · PENGATURAN WEBSITE",
+  "EDIT HEADER & STORY": "EDIT PENGATURAN WEBSITE",
+  "HERO / LANGUAGE SETTINGS": "HERO / PENGATURAN BAHASA",
+  "Auto slide (detik, 0 = OFF)": "Slide otomatis (detik; 0 = MATI)",
+  "Bahasa default website": "Bahasa default website",
+  "Edit teks untuk bahasa": "Edit teks untuk bahasa",
+  "Ubah bahasa di sini untuk mengisi judul/bio/deskripsi per bahasa. URL gambar dan nama brand digunakan bersama.": "Pilih bahasa untuk mengedit judul, bio, dan deskripsi. URL gambar dan nama brand digunakan bersama.",
+  "APPEARANCE · ACCENT COLOR": "TAMPILAN · WARNA AKSEN",
+  "Custom color": "Warna khusus",
+  "Kode warna HEX": "Kode warna HEX",
+  "RESET COLOR ↺": "RESET WARNA ↺",
+  "Warna background dan tulisan tetap dark navy / putih. Hanya aksen, garis, ikon, outline, tombol, dan hover yang berubah.": "Latar navy dan teks putih tetap. Hanya aksen, garis, ikon, outline, tombol, dan warna hover yang berubah.",
+  "TYPOGRAPHY · LIVE PREVIEW": "TIPOGRAFI · PRATINJAU LANGSUNG",
+  "Small Label": "Label Kecil",
+  "Body / Description": "Teks / Deskripsi",
+  "Menu / Navigation": "Menu / Navigasi",
+  "Button": "Tombol",
+  "Album Title": "Judul Album",
+  "Section Heading": "Judul Bagian",
+  "Hero Headline": "Judul Utama Hero",
+  "Showcase Headline": "Judul Showcase",
+  "Contact Headline": "Judul Kontak",
+  "RESET TYPOGRAPHY ↺": "RESET TIPOGRAFI ↺",
+  "AMBIENT MUSIC · SINGLE TRACK": "MUSIK AMBIENT · SATU LAGU",
+  "Aktifkan musik ambient di navbar (default mencoba ON)": "Aktifkan musik ambient di navbar (default mencoba ON)",
+  "Public URL file musik (MP3 / audio)": "URL publik file musik (MP3 / audio)",
+  "Volume default": "Volume default",
+  "Gunakan musik milik sendiri atau dengan izin publik. Saat website dibuka, musik otomatis dicoba dalam batas kebijakan browser. Jika diblokir, klik ikon nada untuk memainkan. Pilihan OFF pengunjung akan diingat; tanpa player/playlist.": "Gunakan musik milik sendiri atau berizin. Website mencoba autoplay sesuai kebijakan browser. Jika diblokir, musik bisa menyala setelah interaksi. Pilihan OFF pengunjung diingat. Tanpa player atau playlist.",
+  "WEBSITE LABELS · EDITABLE FOR 3 LANGUAGES": "LABEL WEBSITE · TIGA BAHASA",
+  "Bahasa teks website": "Bahasa teks website",
+  "Atur teks menu, tombol, judul section, kontak, footer, dan galeri. Konten hero/album/foto tetap diedit di editor masing-masing.": "Atur teks menu, tombol, judul section, kontak, footer, dan galeri. Konten hero, album, dan foto diedit di editor masing-masing.",
+  "Nama brand": "Nama brand",
+  "Tagline brand": "Tagline brand",
+  "Email kontak": "Email kontak",
+  "URL Instagram": "URL Instagram",
+  "PROFIL FOTOGRAFER · BAGIAN RINGKAS DI BAWAH HERO": "PROFIL FOTOGRAFER · DI BAWAH HERO",
+  "Nama fotografer": "Nama fotografer",
+  "Profesi / tagline singkat": "Profesi / tagline singkat",
+  "Bio singkat (maksimal 160 karakter)": "Bio singkat (maks. 160 karakter)",
+  "URL foto profil (unggah dahulu ke ImageKit)": "URL foto profil (unggah dahulu ke ImageKit)",
+  "PREVIEW": "PRATINJAU",
+  "Tempel URL ImageKit untuk memeriksa gambar.": "Tempel URL ImageKit untuk memeriksa gambar.",
+  "BUKA FOTO ASLI ↗": "BUKA FOTO ASLI ↗",
+  "Foto akan tampil dalam lingkaran 140px (desktop) / 116px (HP). Gunakan URL publik asli dari ImageKit; website mengutamakan URL asli, dengan alternatif otomatis jika diperlukan.": "Foto ditampilkan dalam lingkaran 140px (desktop) dan 116px (HP). Gunakan URL publik asli ImageKit; alternatif dicoba bila diperlukan.",
+  "FEATURED STORY & KONTAK": "SHOWCASE PILIHAN & KONTAK",
+  "Label kecil section story": "Label kecil section story",
+  "Judul story (gunakan Enter untuk baris baru)": "Judul story (Enter untuk baris baru)",
+  "Deskripsi story": "Deskripsi story",
+  "URL gambar background story": "URL gambar background story",
+  "URL thumbnail story 1": "URL thumbnail story 1",
+  "URL thumbnail story 2": "URL thumbnail story 2",
+  "Keterangan pendek story": "Keterangan pendek story",
+  "BATAL": "BATAL",
+  "SIMPAN PERUBAHAN ↗": "SIMPAN PERUBAHAN ↗",
+  "EDITOR · HERO SLIDE": "EDITOR · HIGHLIGHT HERO",
+  "EDIT HIGHLIGHT": "EDIT HIGHLIGHT",
+  "TAMBAH HIGHLIGHT": "TAMBAH HIGHLIGHT",
+  "Edit teks highlight untuk bahasa": "Bahasa teks highlight",
+  "Headline dan deskripsi dapat berbeda per bahasa. Background tetap satu URL untuk semua bahasa.": "Headline dan deskripsi bisa berbeda per bahasa. URL background digunakan bersama.",
+  "Label di navigasi kanan": "Label navigasi kanan",
+  "Label kecil di atas headline": "Label kecil di atas headline",
+  "Headline besar (gunakan Enter untuk 2 baris)": "Headline besar (Enter untuk 2 baris)",
+  "Deskripsi hero": "Deskripsi hero",
+  "URL gambar hero / background": "URL gambar hero / background",
+  "Judul kartu ringkas": "Judul highlight singkat",
+  "Subteks kartu ringkas": "Deskripsi highlight singkat",
+  "HAPUS HIGHLIGHT": "HAPUS HIGHLIGHT",
+  "SIMPAN HIGHLIGHT ↗": "SIMPAN HIGHLIGHT ↗",
+  "EDITOR · COLLECTION": "EDITOR · KOLEKSI",
+  "EDIT ALBUM": "EDIT ALBUM",
+  "TAMBAH ALBUM": "TAMBAH ALBUM",
+  "Bahasa judul & deskripsi album": "Bahasa judul dan deskripsi album",
+  "Isi judul dan deskripsi secara manual untuk setiap bahasa; kategori dan URL gambar digunakan bersama.": "Isi judul dan deskripsi untuk setiap bahasa. Kategori dan URL gambar digunakan bersama.",
+  "Judul album": "Judul album",
+  "Kategori": "Kategori",
+  "Urutan tampilan": "Urutan tampilan",
+  "Deskripsi singkat": "Deskripsi singkat",
+  "URL cover dari ImageKit / HTTPS lainnya": "URL cover ImageKit atau HTTPS lain",
+  "SIMPAN ALBUM ↗": "SIMPAN ALBUM ↗",
+  "EDITOR · PHOTO": "EDITOR · FOTO",
+  "EDIT FOTO": "EDIT FOTO",
+  "TAMBAH FOTO": "TAMBAH FOTO",
+  "Bahasa judul & deskripsi foto": "Bahasa judul dan deskripsi foto",
+  "Judul dan cerita foto dapat diedit per bahasa. EXIF serta URL foto tetap sama.": "Judul dan cerita foto bisa berbeda per bahasa. EXIF dan URL foto digunakan bersama.",
+  "Cara menambahkan: upload file terlebih dahulu di": "Untuk menambah foto, unggah file terlebih dahulu ke",
+  "ImageKit Media Library ↗": "ImageKit Media Library ↗",
+  ", salin URL publik foto, lalu tempel di kolom berikut. Website tidak mengunggah file langsung.": ", salin URL publik foto, lalu tempel di bawah. Website tidak mengunggah file secara langsung.",
+  "URL foto ImageKit / HTTPS lainnya": "URL foto ImageKit atau HTTPS lain",
+  "Judul foto": "Judul foto",
+  "Kategori foto": "Kategori foto",
+  "Deskripsi / cerita foto": "Deskripsi / cerita foto",
+  "METADATA EXIF (OPSIONAL, DIISI MANUAL)": "METADATA EXIF (OPSIONAL, ISI MANUAL)",
+  "Kamera": "Kamera",
+  "Lensa": "Lensa",
+  "Focal length": "Panjang fokus",
+  "Shutter speed": "Kecepatan rana",
+  "Aperture": "Bukaan",
+  "ISO": "ISO",
+  "SIMPAN FOTO ↗": "SIMPAN FOTO ↗",
+  "ADMIN MODE": "MODE ADMIN",
+  "EDIT SITE": "EDIT WEBSITE",
+  "+ ALBUM": "+ ALBUM",
+  "+ HIGHLIGHT": "+ HIGHLIGHT",
+  "IMPORT DEMO": "IMPOR DEMO",
+  "LOGOUT ↗": "KELUAR ↗",
+  "PHOTO ALBUM": "ALBUM FOTO",
+  "ALBUM TITLE": "JUDUL ALBUM",
+  "+ TAMBAH FOTO": "+ TAMBAH FOTO",
+  "Album ini belum memiliki foto.": "Album ini belum memiliki foto.",
+  "NAVBAR": "NAVBAR",
+  "PROFILE & ALBUMS": "PROFIL & ALBUM",
+  "SHOWCASE & CONTACT": "SHOWCASE & KONTAK",
+  "GALERI & TOMBOL": "GALERI & TOMBOL",
+  "Home menu": "Menu Beranda",
+  "Albums menu": "Menu Album",
+  "About menu": "Menu Tentang",
+  "Contact menu": "Menu Kontak",
+  "Label highlight kanan": "Label highlight kanan",
+  "Scroll label": "Label scroll",
+  "Label profil": "Label profil",
+  "Label di atas Selected Albums": "Label di atas Selected Albums",
+  "Judul album - kata pertama": "Judul album — kata pertama",
+  "Judul album - kata kedua": "Judul album — kata kedua",
+  "Subjudul album": "Subjudul album",
+  "Label setiap kartu highlight": "Label setiap kartu highlight",
+  "Tombol buka semua album": "Tombol buka semua album",
+  "Tombol collapse": "Tombol collapse",
+  "Tombol Load More": "Tombol Load More",
+  "Catatan bawah album": "Catatan bawah album",
+  "Semua kategori": "Semua kategori",
+  "Jumlah album (gunakan {shown} dan {total})": "Jumlah album (gunakan {shown} dan {total})",
+  "Judul album kosong": "Judul hasil kosong",
+  "Deskripsi album kosong": "Deskripsi hasil kosong",
+  "Tombol reset filter": "Tombol reset filter",
+  "Placeholder pencarian": "Placeholder pencarian",
+  "Tombol showcase": "Tombol showcase",
+  "Label contact": "Label kontak",
+  "Deskripsi contact": "Deskripsi kontak",
+  "Tombol email": "Tombol email",
+  "Label Instagram": "Label Instagram",
+  "Deskripsi footer": "Deskripsi footer",
+  "Teks copyright": "Teks hak cipta",
+  "Singular foto": "Label foto tunggal",
+  "Plural foto": "Label beberapa foto",
+  "Keterangan jika tidak ada EXIF": "Keterangan tanpa EXIF",
+  "Album tanpa foto": "Teks album tanpa foto",
+  "Label album demo": "Label album demo",
+  "Tombol edit profil": "Tombol edit profil",
+  "Tombol edit album": "Tombol edit album",
+  "Tombol tambah album": "Tombol tambah album",
+  "Tombol tambah foto": "Tombol tambah foto",
+  "Tombol tambah highlight": "Tombol tambah highlight",
+  "Tombol edit site": "Tombol edit website",
+  "Teks hover foto": "Teks hover foto",
+  "Tombol hapus album": "Tombol hapus album",
+  "Tombol edit foto": "Tombol edit foto",
+  "Tombol hapus foto": "Tombol hapus foto",
+  "Akun ini tidak diizinkan mengedit.": "Akun ini tidak diizinkan mengedit.",
+  "Autentikasi bermasalah:": "Autentikasi bermasalah:",
+  "Gagal membaca site_settings:": "Gagal membaca site_settings:",
+  "Gagal membaca albums:": "Gagal membaca albums:",
+  "Email atau password salah.": "Email atau password salah.",
+  "Format email tidak valid.": "Format email tidak valid.",
+  "Terlalu banyak percobaan login. Coba kembali nanti.": "Terlalu banyak percobaan login. Coba lagi nanti.",
+  "Koneksi ke Firebase terputus.": "Koneksi ke Firebase terputus.",
+  "Akses ditolak oleh Firestore Security Rules.": "Akses ditolak oleh aturan keamanan Firestore.",
+  "Layanan Firestore tidak tersedia. Periksa koneksi.": "Layanan Firestore tidak tersedia. Periksa koneksi.",
+  "Terjadi kesalahan tak dikenal.": "Terjadi kesalahan tak dikenal.",
+  "Silakan login dengan akun admin Firebase yang berwenang.": "Silakan login dengan akun admin Firebase yang berwenang.",
+  "Firebase belum dikonfigurasi. Isi firebaseConfig dalam app.js.": "Firebase belum dikonfigurasi. Isi firebaseConfig di app.js.",
+  "UID akun ini tidak diizinkan sebagai admin.": "UID akun ini tidak diizinkan menjadi admin.",
+  "Login berhasil. Mode admin aktif.": "Login berhasil. Mode admin aktif.",
+  "Anda sudah logout. Tampilan pengunjung aktif.": "Berhasil keluar. Tampilan pengunjung aktif.",
+  "URL HTTPS tidak valid:": "URL HTTPS tidak valid:",
+  "URL Instagram harus HTTPS.": "URL Instagram harus HTTPS.",
+  "URL musik harus HTTPS.": "URL musik harus HTTPS.",
+  "Aktifkan musik hanya setelah mengisi URL audio publik.": "Isi URL audio publik sebelum mengaktifkan musik.",
+  "Teks, tipografi, tema, musik, dan pengaturan website berhasil disimpan.": "Teks, tipografi, tema, musik, dan pengaturan website berhasil disimpan.",
+  "URL background hero harus HTTPS.": "URL background hero harus HTTPS.",
+  "Isi label, judul hero, dan judul kartu.": "Isi label, judul hero, dan judul highlight.",
+  "Hapus highlight": "Hapus highlight",
+  "Cover album harus menggunakan URL HTTPS.": "URL cover album harus HTTPS.",
+  "Judul dan kategori album wajib diisi.": "Judul dan kategori album wajib diisi.",
+  "Album berhasil diperbarui.": "Album berhasil diperbarui.",
+  "Album berhasil ditambahkan.": "Album berhasil ditambahkan.",
+  "Hapus album": "Hapus album",
+  "beserta seluruh referensi fotonya? URL asli di ImageKit tidak akan terhapus.": "beserta seluruh referensi fotonya? File asli di ImageKit tidak akan dihapus.",
+  "Album dihapus dari Firestore. File ImageKit tidak terpengaruh.": "Album dihapus dari Firestore. File ImageKit tidak terpengaruh.",
+  "Album tidak ditemukan.": "Album tidak ditemukan.",
+  "URL foto harus HTTPS.": "URL foto harus HTTPS.",
+  "Judul foto wajib diisi.": "Judul foto wajib diisi.",
+  "Foto berhasil diperbarui.": "Foto berhasil diperbarui.",
+  "Foto berhasil ditambahkan ke album.": "Foto berhasil ditambahkan ke album.",
+  "Hapus referensi foto": "Hapus referensi foto",
+  "Foto dihapus dari album. File di ImageKit tidak dihapus.": "Foto dihapus dari album. File ImageKit tidak dihapus.",
+  "Import hanya tersedia saat koleksi albums kosong.": "Impor hanya tersedia ketika koleksi albums kosong.",
+  "Publikasikan 4 album demo dan pengaturan halaman awal ke Firestore? Data akan dapat diedit setelah import.": "Publikasikan 4 album demo dan pengaturan awal ke Firestore? Data bisa diedit setelah impor.",
+  "Empat album demo berhasil dipublikasikan ke Firestore.": "Empat album demo berhasil dipublikasikan ke Firestore.",
+  "Browser memerlukan klik untuk memutar musik.": "Browser membutuhkan interaksi untuk memutar musik.",
+  "Musik tidak dapat diputar. Periksa URL MP3 publik.": "Musik tidak dapat diputar. Periksa URL MP3 publik.",
+  "Audio tidak dapat dimuat. Periksa URL soundtrack.": "Audio tidak dapat dimuat. Periksa URL soundtrack.",
+  "URL tidak valid. Gunakan URL HTTPS publik.": "URL tidak valid. Gunakan URL HTTPS publik.",
+  "Memeriksa gambar...": "Memeriksa gambar...",
+  "Gagal dimuat. Periksa URL asli, izin publik, dan batas ImageKit.": "Gagal dimuat. Periksa URL asli, akses publik, dan batas ImageKit.",
+  "✓ Gambar asli berhasil dimuat.": "✓ Gambar asli berhasil dimuat.",
+  "✓ Gambar berhasil dimuat dari URL alternatif.": "✓ Gambar berhasil dimuat dari URL alternatif.",
+  "Login admin": "Login admin",
+  "Tutup": "Tutup",
+  "Tutup foto": "Tutup foto",
+  "Tutup galeri": "Tutup galeri",
+  "Pratinjau foto layar penuh": "Pratinjau foto layar penuh",
+  "Pilih warna aksen": "Pilih warna aksen",
+  "Cari dan filter album": "Cari dan filter album",
+  "Buka menu": "Buka menu",
+  "Pilih sorotan foto": "Pilih sorotan foto",
+  "Previous highlights": "Highlight sebelumnya",
+  "Next highlights": "Highlight berikutnya",
+  "Scroll highlights with mouse wheel": "Gulir highlight dengan roda mouse",
+  "Swipe or scroll to view highlights": "Geser untuk melihat highlight",
+  "Previous album": "Album sebelumnya",
+  "Next album": "Album berikutnya",
+  "Perkecil foto": "Perkecil foto",
+  "Perbesar foto": "Perbesar foto",
+  "Tampilkan seluruh foto": "Tampilkan seluruh foto",
+  "Cari album, kategori, cerita...": "Cari album, kategori, cerita…",
+  "Nama Anda": "Nama Anda",
+  "Ceritakan gaya dan fokus fotografi Anda secara singkat.": "Ceritakan gaya dan fokus fotografi Anda secara singkat.",
+  "You are here": "Anda di sini",
+  "Loading portfolio…": "Memuat portofolio…",
+  "RELOAD ↗": "MUAT ULANG ↗",
+  "Select a language to edit content": "Pilih bahasa untuk mengedit konten"
+ },
+ "ja": {
+  "PRIVATE ACCESS": "管理者専用",
+  "ADMIN LOGIN": "管理者ログイン",
+  "Masuk menggunakan akun Email/Password yang telah dibuat di Firebase Authentication.": "Firebase Authentication に登録したメールとパスワードでログインしてください。",
+  "Mode demo aktif. Lengkapi konfigurasi Firebase pada": "デモモードです。Firebase の設定を",
+  "untuk mengaktifkan login.": "に入力するとログインできます。",
+  "Email": "メールアドレス",
+  "Password": "パスワード",
+  "MASUK": "ログイン",
+  "EDITOR · GLOBAL SETTINGS": "エディター · 全体設定",
+  "EDIT HEADER & STORY": "サイト設定を編集",
+  "HERO / LANGUAGE SETTINGS": "ヒーロー・言語設定",
+  "Auto slide (detik, 0 = OFF)": "自動切替（秒、0＝オフ）",
+  "Bahasa default website": "サイトの初期言語",
+  "Edit teks untuk bahasa": "編集するコンテンツの言語",
+  "Ubah bahasa di sini untuk mengisi judul/bio/deskripsi per bahasa. URL gambar dan nama brand digunakan bersama.": "言語ごとに見出し・プロフィール・説明文を編集します。画像URLとブランド名は共通です。",
+  "APPEARANCE · ACCENT COLOR": "外観 · アクセントカラー",
+  "Custom color": "カスタムカラー",
+  "Kode warna HEX": "HEX カラーコード",
+  "RESET COLOR ↺": "色をリセット ↺",
+  "Warna background dan tulisan tetap dark navy / putih. Hanya aksen, garis, ikon, outline, tombol, dan hover yang berubah.": "背景のネイビーと白い文字は変わりません。アクセント・線・アイコン・ボタン等のみ変更されます。",
+  "TYPOGRAPHY · LIVE PREVIEW": "文字設定 · ライブプレビュー",
+  "Small Label": "小さいラベル",
+  "Body / Description": "本文・説明文",
+  "Menu / Navigation": "メニュー・ナビゲーション",
+  "Button": "ボタン",
+  "Album Title": "アルバム名",
+  "Section Heading": "セクション見出し",
+  "Hero Headline": "ヒーロー見出し",
+  "Showcase Headline": "ショーケース見出し",
+  "Contact Headline": "お問い合わせ見出し",
+  "RESET TYPOGRAPHY ↺": "文字設定をリセット ↺",
+  "AMBIENT MUSIC · SINGLE TRACK": "アンビエント音楽 · 1曲",
+  "Aktifkan musik ambient di navbar (default mencoba ON)": "ナビバーの環境音楽を有効にする（初期設定で自動再生を試行）",
+  "Public URL file musik (MP3 / audio)": "音楽ファイルの公開URL（MP3 / オーディオ）",
+  "Volume default": "初期音量",
+  "Gunakan musik milik sendiri atau dengan izin publik. Saat website dibuka, musik otomatis dicoba dalam batas kebijakan browser. Jika diblokir, klik ikon nada untuk memainkan. Pilihan OFF pengunjung akan diingat; tanpa player/playlist.": "権利を持つ音楽、または使用許可のある音楽を利用してください。ブラウザが許可すれば自動再生します。拒否された場合はユーザー操作後に再生できます。オフ設定は保存されます。",
+  "WEBSITE LABELS · EDITABLE FOR 3 LANGUAGES": "サイト表示テキスト · 3言語",
+  "Bahasa teks website": "サイト内テキストの言語",
+  "Atur teks menu, tombol, judul section, kontak, footer, dan galeri. Konten hero/album/foto tetap diedit di editor masing-masing.": "メニュー・ボタン・見出し・連絡先・フッター・ギャラリー文言を編集します。ヒーロー・アルバム・写真は各編集画面から変更してください。",
+  "Nama brand": "ブランド名",
+  "Tagline brand": "ブランドのタグライン",
+  "Email kontak": "連絡先メールアドレス",
+  "URL Instagram": "Instagram URL",
+  "PROFIL FOTOGRAFER · BAGIAN RINGKAS DI BAWAH HERO": "写真家プロフィール · ヒーローの下",
+  "Nama fotografer": "写真家の名前",
+  "Profesi / tagline singkat": "職業・短いタグライン",
+  "Bio singkat (maksimal 160 karakter)": "短い自己紹介（最大160文字）",
+  "URL foto profil (unggah dahulu ke ImageKit)": "プロフィール写真URL（先にImageKitにアップロード）",
+  "PREVIEW": "プレビュー",
+  "Tempel URL ImageKit untuk memeriksa gambar.": "ImageKitのURLを貼り付けて画像を確認してください。",
+  "BUKA FOTO ASLI ↗": "元画像を開く ↗",
+  "Foto akan tampil dalam lingkaran 140px (desktop) / 116px (HP). Gunakan URL publik asli dari ImageKit; website mengutamakan URL asli, dengan alternatif otomatis jika diperlukan.": "写真はデスクトップで140px、スマートフォンで116pxの円形表示です。ImageKitの公開URLを使用してください。",
+  "FEATURED STORY & KONTAK": "特集ショーケース・お問い合わせ",
+  "Label kecil section story": "ストーリーの小ラベル",
+  "Judul story (gunakan Enter untuk baris baru)": "ストーリー見出し（Enterで改行）",
+  "Deskripsi story": "ストーリーの説明文",
+  "URL gambar background story": "ストーリー背景画像のURL",
+  "URL thumbnail story 1": "ストーリーのサムネイル1 URL",
+  "URL thumbnail story 2": "ストーリーのサムネイル2 URL",
+  "Keterangan pendek story": "ストーリーの短い紹介文",
+  "BATAL": "キャンセル",
+  "SIMPAN PERUBAHAN ↗": "変更を保存 ↗",
+  "EDITOR · HERO SLIDE": "エディター · ヒーローハイライト",
+  "EDIT HIGHLIGHT": "ハイライトを編集",
+  "TAMBAH HIGHLIGHT": "ハイライトを追加",
+  "Edit teks highlight untuk bahasa": "ハイライト編集言語",
+  "Headline dan deskripsi dapat berbeda per bahasa. Background tetap satu URL untuk semua bahasa.": "見出しと説明文は言語ごとに編集できます。背景画像URLは共通です。",
+  "Label di navigasi kanan": "右側ナビのラベル",
+  "Label kecil di atas headline": "見出しの上の小ラベル",
+  "Headline besar (gunakan Enter untuk 2 baris)": "大きい見出し（Enterで改行）",
+  "Deskripsi hero": "ヒーローの説明文",
+  "URL gambar hero / background": "ヒーロー背景画像URL",
+  "Judul kartu ringkas": "短いハイライト名",
+  "Subteks kartu ringkas": "短いハイライトの説明文",
+  "HAPUS HIGHLIGHT": "ハイライトを削除",
+  "SIMPAN HIGHLIGHT ↗": "ハイライトを保存 ↗",
+  "EDITOR · COLLECTION": "エディター · コレクション",
+  "EDIT ALBUM": "アルバムを編集",
+  "TAMBAH ALBUM": "アルバムを追加",
+  "Bahasa judul & deskripsi album": "アルバム名・説明文の言語",
+  "Isi judul dan deskripsi secara manual untuk setiap bahasa; kategori dan URL gambar digunakan bersama.": "言語ごとにタイトルと説明文を入力してください。カテゴリと画像URLは共通です。",
+  "Judul album": "アルバム名",
+  "Kategori": "カテゴリ",
+  "Urutan tampilan": "表示順",
+  "Deskripsi singkat": "短い説明文",
+  "URL cover dari ImageKit / HTTPS lainnya": "ImageKitなどHTTPSのカバー画像URL",
+  "SIMPAN ALBUM ↗": "アルバムを保存 ↗",
+  "EDITOR · PHOTO": "エディター · 写真",
+  "EDIT FOTO": "写真を編集",
+  "TAMBAH FOTO": "写真を追加",
+  "Bahasa judul & deskripsi foto": "写真タイトル・説明文の言語",
+  "Judul dan cerita foto dapat diedit per bahasa. EXIF serta URL foto tetap sama.": "写真タイトルと説明文は言語別に編集できます。EXIFと画像URLは共通です。",
+  "Cara menambahkan: upload file terlebih dahulu di": "追加するには、まず写真を",
+  "ImageKit Media Library ↗": "ImageKitメディアライブラリ ↗",
+  ", salin URL publik foto, lalu tempel di kolom berikut. Website tidak mengunggah file langsung.": "にアップロードし、公開URLをコピーして以下に貼り付けてください。このサイトから直接アップロードはできません。",
+  "URL foto ImageKit / HTTPS lainnya": "ImageKitなどHTTPSの画像URL",
+  "Judul foto": "写真タイトル",
+  "Kategori foto": "写真カテゴリ",
+  "Deskripsi / cerita foto": "写真の説明・ストーリー",
+  "METADATA EXIF (OPSIONAL, DIISI MANUAL)": "EXIFメタデータ（任意・手動入力）",
+  "Kamera": "カメラ",
+  "Lensa": "レンズ",
+  "Focal length": "焦点距離",
+  "Shutter speed": "シャッター速度",
+  "Aperture": "絞り",
+  "ISO": "ISO感度",
+  "SIMPAN FOTO ↗": "写真を保存 ↗",
+  "ADMIN MODE": "管理者モード",
+  "EDIT SITE": "サイト編集",
+  "+ ALBUM": "+ アルバム",
+  "+ HIGHLIGHT": "+ ハイライト",
+  "IMPORT DEMO": "デモを取り込む",
+  "LOGOUT ↗": "ログアウト ↗",
+  "PHOTO ALBUM": "写真アルバム",
+  "ALBUM TITLE": "アルバム名",
+  "+ TAMBAH FOTO": "+ 写真を追加",
+  "Album ini belum memiliki foto.": "このアルバムにはまだ写真がありません。",
+  "NAVBAR": "ナビゲーション",
+  "PROFILE & ALBUMS": "プロフィール・アルバム",
+  "SHOWCASE & CONTACT": "ショーケース・連絡先",
+  "GALERI & TOMBOL": "ギャラリー・ボタン",
+  "Home menu": "ホームメニュー",
+  "Albums menu": "アルバムメニュー",
+  "About menu": "紹介メニュー",
+  "Contact menu": "連絡先メニュー",
+  "Label highlight kanan": "右側ハイライト見出し",
+  "Scroll label": "スクロールのラベル",
+  "Label profil": "プロフィールラベル",
+  "Label di atas Selected Albums": "アルバム見出し上のラベル",
+  "Judul album - kata pertama": "アルバム見出し・前半",
+  "Judul album - kata kedua": "アルバム見出し・後半",
+  "Subjudul album": "アルバムのサブタイトル",
+  "Label setiap kartu highlight": "ハイライトカードのラベル",
+  "Tombol buka semua album": "すべて表示ボタン",
+  "Tombol collapse": "折りたたみボタン",
+  "Tombol Load More": "もっと見るボタン",
+  "Catatan bawah album": "アルバム下部の説明",
+  "Semua kategori": "すべてのカテゴリ",
+  "Jumlah album (gunakan {shown} dan {total})": "アルバム数（{shown}と{total}を使用）",
+  "Judul album kosong": "検索結果なし見出し",
+  "Deskripsi album kosong": "検索結果なしの説明",
+  "Tombol reset filter": "絞り込み解除ボタン",
+  "Placeholder pencarian": "検索欄のプレースホルダー",
+  "Tombol showcase": "ショーケースボタン",
+  "Label contact": "連絡先のラベル",
+  "Deskripsi contact": "連絡先の説明",
+  "Tombol email": "メールボタン",
+  "Label Instagram": "インスタグラムのラベル",
+  "Deskripsi footer": "フッターの説明文",
+  "Teks copyright": "著作権表示",
+  "Singular foto": "写真（単数）",
+  "Plural foto": "写真（複数）",
+  "Keterangan jika tidak ada EXIF": "EXIFなしの説明",
+  "Album tanpa foto": "写真がないアルバム",
+  "Label album demo": "デモアルバムのラベル",
+  "Tombol edit profil": "プロフィール編集ボタン",
+  "Tombol edit album": "アルバム編集ボタン",
+  "Tombol tambah album": "アルバム追加ボタン",
+  "Tombol tambah foto": "写真追加ボタン",
+  "Tombol tambah highlight": "ハイライト追加ボタン",
+  "Tombol edit site": "サイト編集ボタン",
+  "Teks hover foto": "写真表示のホバー文字",
+  "Tombol hapus album": "アルバム削除ボタン",
+  "Tombol edit foto": "写真編集ボタン",
+  "Tombol hapus foto": "写真削除ボタン",
+  "Akun ini tidak diizinkan mengedit.": "このアカウントに編集権限はありません。",
+  "Autentikasi bermasalah:": "認証エラー：",
+  "Gagal membaca site_settings:": "サイト設定を取得できません：",
+  "Gagal membaca albums:": "アルバムを取得できません：",
+  "Email atau password salah.": "メールアドレスまたはパスワードが正しくありません。",
+  "Format email tidak valid.": "メールアドレスの形式が正しくありません。",
+  "Terlalu banyak percobaan login. Coba kembali nanti.": "ログイン試行回数が多すぎます。後ほどお試しください。",
+  "Koneksi ke Firebase terputus.": "Firebase への接続に失敗しました。",
+  "Akses ditolak oleh Firestore Security Rules.": "Firestoreのセキュリティルールによってアクセスが拒否されました。",
+  "Layanan Firestore tidak tersedia. Periksa koneksi.": "Firestoreを利用できません。通信を確認してください。",
+  "Terjadi kesalahan tak dikenal.": "予期しないエラーが発生しました。",
+  "Silakan login dengan akun admin Firebase yang berwenang.": "許可されたFirebase管理者アカウントでログインしてください。",
+  "Firebase belum dikonfigurasi. Isi firebaseConfig dalam app.js.": "Firebaseが未設定です。app.jsのfirebaseConfigを設定してください。",
+  "UID akun ini tidak diizinkan sebagai admin.": "このUIDには管理者権限がありません。",
+  "Login berhasil. Mode admin aktif.": "ログインしました。管理者モードが有効です。",
+  "Anda sudah logout. Tampilan pengunjung aktif.": "ログアウトしました。訪問者表示に戻りました。",
+  "URL HTTPS tidak valid:": "HTTPS URLが無効です：",
+  "URL Instagram harus HTTPS.": "Instagram URLはHTTPSにしてください。",
+  "URL musik harus HTTPS.": "音楽URLはHTTPSにしてください。",
+  "Aktifkan musik hanya setelah mengisi URL audio publik.": "音楽を有効にする前に公開オーディオURLを入力してください。",
+  "Teks, tipografi, tema, musik, dan pengaturan website berhasil disimpan.": "テキスト・文字設定・テーマ・音楽の設定を保存しました。",
+  "URL background hero harus HTTPS.": "ヒーロー背景URLはHTTPSにしてください。",
+  "Isi label, judul hero, dan judul kartu.": "ラベルとヒーロー・ハイライトのタイトルを入力してください。",
+  "Hapus highlight": "ハイライトを削除",
+  "Cover album harus menggunakan URL HTTPS.": "アルバムカバーURLはHTTPSにしてください。",
+  "Judul dan kategori album wajib diisi.": "アルバム名とカテゴリは必須です。",
+  "Album berhasil diperbarui.": "アルバムを更新しました。",
+  "Album berhasil ditambahkan.": "アルバムを追加しました。",
+  "Hapus album": "アルバムを削除",
+  "beserta seluruh referensi fotonya? URL asli di ImageKit tidak akan terhapus.": "と写真の参照をすべて削除しますか？ImageKitの元ファイルは削除されません。",
+  "Album dihapus dari Firestore. File ImageKit tidak terpengaruh.": "Firestoreからアルバムを削除しました。ImageKitのファイルは変更されません。",
+  "Album tidak ditemukan.": "アルバムが見つかりません。",
+  "URL foto harus HTTPS.": "写真URLはHTTPSにしてください。",
+  "Judul foto wajib diisi.": "写真タイトルは必須です。",
+  "Foto berhasil diperbarui.": "写真を更新しました。",
+  "Foto berhasil ditambahkan ke album.": "アルバムに写真を追加しました。",
+  "Hapus referensi foto": "写真の参照を削除",
+  "Foto dihapus dari album. File di ImageKit tidak dihapus.": "アルバムから写真を削除しました。ImageKitのファイルはそのままです。",
+  "Import hanya tersedia saat koleksi albums kosong.": "アルバムコレクションが空の場合のみインポートできます。",
+  "Publikasikan 4 album demo dan pengaturan halaman awal ke Firestore? Data akan dapat diedit setelah import.": "デモアルバム4件と初期設定をFirestoreに公開しますか？インポート後に編集できます。",
+  "Empat album demo berhasil dipublikasikan ke Firestore.": "デモアルバム4件をFirestoreに公開しました。",
+  "Browser memerlukan klik untuk memutar musik.": "音楽を再生するにはユーザー操作が必要です。",
+  "Musik tidak dapat diputar. Periksa URL MP3 publik.": "音楽を再生できません。公開MP3のURLを確認してください。",
+  "Audio tidak dapat dimuat. Periksa URL soundtrack.": "音楽を読み込めません。サウンドトラックURLを確認してください。",
+  "URL tidak valid. Gunakan URL HTTPS publik.": "無効なURLです。公開HTTPSのURLを使用してください。",
+  "Memeriksa gambar...": "画像を確認しています…",
+  "Gagal dimuat. Periksa URL asli, izin publik, dan batas ImageKit.": "画像を読み込めません。元URL、公開設定、ImageKitの制限を確認してください。",
+  "✓ Gambar asli berhasil dimuat.": "✓ 元の画像を読み込みました。",
+  "✓ Gambar berhasil dimuat dari URL alternatif.": "✓ 代替URLから画像を読み込みました。",
+  "Login admin": "管理者ログイン",
+  "Tutup": "閉じる",
+  "Tutup foto": "写真を閉じる",
+  "Tutup galeri": "ギャラリーを閉じる",
+  "Pratinjau foto layar penuh": "全画面で写真を表示",
+  "Pilih warna aksen": "アクセントカラーを選択",
+  "Cari dan filter album": "アルバムを検索・絞り込み",
+  "Buka menu": "メニューを開く",
+  "Pilih sorotan foto": "注目のハイライトを選択",
+  "Previous highlights": "前のハイライト",
+  "Next highlights": "次のハイライト",
+  "Scroll highlights with mouse wheel": "マウスホイールでハイライトを移動",
+  "Swipe or scroll to view highlights": "スワイプしてハイライトを表示",
+  "Previous album": "前のアルバム",
+  "Next album": "次のアルバム",
+  "Perkecil foto": "縮小",
+  "Perbesar foto": "拡大",
+  "Tampilkan seluruh foto": "写真全体を表示",
+  "Cari album, kategori, cerita...": "アルバム・カテゴリ・ストーリーを検索…",
+  "Nama Anda": "お名前",
+  "Ceritakan gaya dan fokus fotografi Anda secara singkat.": "写真のスタイルやテーマを簡単に紹介してください。",
+  "You are here": "現在地",
+  "Loading portfolio…": "ポートフォリオを読み込み中…",
+  "RELOAD ↗": "再読み込み ↗",
+  "Select a language to edit content": "コンテンツの編集言語を選択"
+ }
+};
+
+const EXTRA_ADMIN_LOCALE = {
+ "en": {
+  "Belum ada URL foto. Inisial nama akan ditampilkan.": "No photo URL entered. Initials will be shown.",
+  "URL tidak valid. Gunakan URL publik HTTPS dari ImageKit.": "Invalid URL. Use a public HTTPS ImageKit URL.",
+  "Sedang memeriksa apakah foto bisa dibuka...": "Checking whether the photo is accessible…",
+  "URL tidak berhasil dimuat. Periksa Copy URL, status publik, dan batas ukuran gambar di ImageKit.": "Image could not be loaded. Check Copy URL, public access and ImageKit size limits.",
+  "Foto asli berhasil dimuat. Klik SIMPAN PERUBAHAN untuk menerapkannya.": "Original image loaded. Click SAVE CHANGES to apply.",
+  "Foto berhasil dimuat memakai URL alternatif. Klik SIMPAN PERUBAHAN.": "Image loaded from an alternative URL. Click SAVE CHANGES.",
+  "Mute ambient music": "Mute ambient music",
+  "Play ambient music": "Play ambient music",
+  "Daftar album masih dimuat. Coba lagi setelah beberapa saat.": "Albums are still loading. Try again shortly.",
+  "Connecting to Firebase…": "Connecting to Firebase…",
+  "Loading your latest portfolio…": "Loading your latest portfolio…",
+  "Could not load the latest portfolio. Check your connection.": "Could not load the latest portfolio. Check your connection.",
+  "Unable to load the latest portfolio:": "Unable to load the latest portfolio:",
+  "Foto portofolio": "Portfolio photo",
+  "UNTITLED FRAME": "UNTITLED FRAME",
+  "CAMERA": "CAMERA",
+  "LENS": "LENS",
+  "FOCAL LENGTH": "FOCAL LENGTH",
+  "SHUTTER": "SHUTTER",
+  "APERTURE": "APERTURE",
+  "All Rights Reserved": "All Rights Reserved",
+  "Langsung ke album": "Skip to albums",
+  "Website language": "Website language",
+  "Cari berdasarkan album atau kategori": "Search by album or category",
+  "CURRENT PHOTO": "CURRENT PHOTO",
+  "ALBUM TITLE": "ALBUM TITLE",
+  "PREVIEW": "PREVIEW",
+  "RELOAD ↗": "RELOAD ↗"
+ },
+ "id": {
+  "Belum ada URL foto. Inisial nama akan ditampilkan.": "Belum ada URL foto. Inisial nama akan ditampilkan.",
+  "URL tidak valid. Gunakan URL publik HTTPS dari ImageKit.": "URL tidak valid. Gunakan URL publik HTTPS dari ImageKit.",
+  "Sedang memeriksa apakah foto bisa dibuka...": "Sedang memeriksa apakah foto bisa dibuka...",
+  "URL tidak berhasil dimuat. Periksa Copy URL, status publik, dan batas ukuran gambar di ImageKit.": "URL tidak berhasil dimuat. Periksa Copy URL, status publik, dan batas ukuran gambar di ImageKit.",
+  "Foto asli berhasil dimuat. Klik SIMPAN PERUBAHAN untuk menerapkannya.": "Foto asli berhasil dimuat. Klik SIMPAN PERUBAHAN untuk menerapkannya.",
+  "Foto berhasil dimuat memakai URL alternatif. Klik SIMPAN PERUBAHAN.": "Foto berhasil dimuat memakai URL alternatif. Klik SIMPAN PERUBAHAN.",
+  "Mute ambient music": "Matikan musik ambient",
+  "Play ambient music": "Putar musik ambient",
+  "Daftar album masih dimuat. Coba lagi setelah beberapa saat.": "Daftar album masih dimuat. Coba lagi setelah beberapa saat.",
+  "Connecting to Firebase…": "Menghubungkan ke Firebase…",
+  "Loading your latest portfolio…": "Memuat portofolio terbaru…",
+  "Could not load the latest portfolio. Check your connection.": "Gagal memuat portofolio terbaru. Periksa koneksi.",
+  "Unable to load the latest portfolio:": "Gagal memuat portofolio terbaru:",
+  "Foto portofolio": "Foto portofolio",
+  "UNTITLED FRAME": "TANPA JUDUL",
+  "CAMERA": "KAMERA",
+  "LENS": "LENSA",
+  "FOCAL LENGTH": "PANJANG FOKUS",
+  "SHUTTER": "KECEPATAN RANA",
+  "APERTURE": "BUKAAN",
+  "All Rights Reserved": "Seluruh Hak Dilindungi",
+  "Langsung ke album": "Langsung ke album",
+  "Website language": "Bahasa website",
+  "Cari berdasarkan album atau kategori": "Cari berdasarkan album atau kategori",
+  "CURRENT PHOTO": "FOTO AKTIF",
+  "ALBUM TITLE": "JUDUL ALBUM",
+  "PREVIEW": "PRATINJAU",
+  "RELOAD ↗": "MUAT ULANG ↗"
+ },
+ "ja": {
+  "Belum ada URL foto. Inisial nama akan ditampilkan.": "写真URLがありません。名前のイニシャルを表示します。",
+  "URL tidak valid. Gunakan URL publik HTTPS dari ImageKit.": "無効なURLです。ImageKitの公開HTTPS URLを使用してください。",
+  "Sedang memeriksa apakah foto bisa dibuka...": "写真にアクセスできるか確認しています…",
+  "URL tidak berhasil dimuat. Periksa Copy URL, status publik, dan batas ukuran gambar di ImageKit.": "画像を読み込めません。公開設定、URL、ImageKitの容量制限を確認してください。",
+  "Foto asli berhasil dimuat. Klik SIMPAN PERUBAHAN untuk menerapkannya.": "元画像を読み込みました。「変更を保存」で適用します。",
+  "Foto berhasil dimuat memakai URL alternatif. Klik SIMPAN PERUBAHAN.": "代替URLから画像を読み込みました。「変更を保存」をクリックしてください。",
+  "Mute ambient music": "環境音楽をミュート",
+  "Play ambient music": "環境音楽を再生",
+  "Daftar album masih dimuat. Coba lagi setelah beberapa saat.": "アルバムを読み込んでいます。少し待ってからお試しください。",
+  "Connecting to Firebase…": "Firebaseに接続中…",
+  "Loading your latest portfolio…": "最新のポートフォリオを読み込み中…",
+  "Could not load the latest portfolio. Check your connection.": "最新のポートフォリオを読み込めません。接続を確認してください。",
+  "Unable to load the latest portfolio:": "最新のポートフォリオを読み込めません：",
+  "Foto portofolio": "ポートフォリオ写真",
+  "UNTITLED FRAME": "タイトルなし",
+  "CAMERA": "カメラ",
+  "LENS": "レンズ",
+  "FOCAL LENGTH": "焦点距離",
+  "SHUTTER": "シャッター",
+  "APERTURE": "絞り",
+  "All Rights Reserved": "無断転載禁止",
+  "Langsung ke album": "アルバムへ移動",
+  "Website language": "サイトの言語",
+  "Cari berdasarkan album atau kategori": "アルバム・カテゴリで検索",
+  "CURRENT PHOTO": "表示中の写真",
+  "ALBUM TITLE": "アルバム名",
+  "PREVIEW": "プレビュー",
+  "RELOAD ↗": "再読み込み ↗"
+ }
+};
+function tx(key) { return EXTRA_ADMIN_LOCALE[state.language]?.[key] ?? ADMIN_LOCALE[state.language]?.[key] ?? ADMIN_LOCALE.en[key] ?? key; }
+function translateSystemMessage(message) {
+  if (typeof message !== 'string') return message;
+  for (const original of SYSTEM_MESSAGE_KEYS) {
+    if (message.includes(original)) message = message.split(original).join(tx(original));
+  }
+  return message;
+}
+const SYSTEM_MESSAGE_KEYS = Object.keys(ADMIN_LOCALE.id).filter(k => k.length > 9).sort((a,b)=>b.length-a.length);
+function refreshUiLocale() {
+  document.querySelectorAll('[data-l10n]').forEach(node=>{node.textContent=tx(node.dataset.l10n);});
+  document.querySelectorAll('[data-l10n-aria]').forEach(node=>node.setAttribute('aria-label',tx(node.dataset.l10nAria)));
+  document.querySelectorAll('[data-l10n-title]').forEach(node=>node.title=tx(node.dataset.l10nTitle));
+  document.querySelectorAll('[data-l10n-placeholder]').forEach(node=>node.placeholder=tx(node.dataset.l10nPlaceholder));
+  // Dynamic modal headings are regenerated when a language is switched mid-edit.
+  if (!el('albumFormModal').hidden) el('albumFormTitle').textContent = el('albumId').value ? tx('EDIT ALBUM') : tx('TAMBAH ALBUM');
+  if (!el('photoFormModal').hidden) el('photoFormTitle').textContent = el('photoId').value ? tx('EDIT FOTO') : tx('TAMBAH FOTO');
+  if (!el('highlightModal').hidden) el('highlightModalTitle').textContent = el('highlightIndex').value === 'new' ? tx('TAMBAH HIGHLIGHT') : `${tx('EDIT HIGHLIGHT')} ${String(Number(el('highlightIndex').value)+1).padStart(2,'0')}`;
+  // Existing toast/login error may be from a different language; new messages use current language.
+  if (!el('siteModal').hidden && uiTextEditorDraft && Object.keys(uiTextEditorDraft).length) {
+    captureUiTextLocale();renderUiTextFields(uiTextEditorLanguage);
+  }
+}
 const UI_TEXT_FIELDS = [
   ['NAVBAR', [['navHome','Home menu'],['navAlbums','Albums menu'],['navAbout','About menu'],['navContact','Contact menu'],['featuredHighlights','Label highlight kanan'],['scrollDiscover','Scroll label']]],
   ['PROFILE & ALBUMS', [['behindLens','Label profil'],['collection','Label di atas Selected Albums'],['selected','Judul album - kata pertama'],['albums','Judul album - kata kedua'],['albumsSubtitle','Subjudul album'],['selectedWork','Label setiap kartu highlight'],['viewMoreAlbums','Tombol buka semua album'],['collapseAlbums','Tombol collapse'],['loadMore','Tombol Load More'],['albumFootnote','Catatan bawah album'],['all','Semua kategori'],['results','Jumlah album (gunakan {shown} dan {total})'],['albumEmpty','Judul album kosong'],['albumEmptyText','Deskripsi album kosong'],['resetFilter','Tombol reset filter'],['searchPlaceholder','Placeholder pencarian']]],
@@ -249,9 +1092,9 @@ function renderUiTextFields(language) {
   const container = el('siteUiTextFields');
   const dict = uiTextEditorDraft[language] || {};
   container.innerHTML = UI_TEXT_FIELDS.map(([group,fields]) =>
-    `<fieldset><legend>${escapeHtml(group)}</legend><div class="ui-text-fields__grid">${fields.map(([key,label]) => {
+    `<fieldset><legend>${escapeHtml(tx(group))}</legend><div class="ui-text-fields__grid">${fields.map(([key,label]) => {
       const current = dict[key] ?? TRANSLATIONS[language]?.[key] ?? TRANSLATIONS.en[key] ?? '';
-      return `<label>${escapeHtml(label)}<textarea rows="1" data-ui-key="${escapeHtml(key)}" spellcheck="true">${escapeHtml(current)}</textarea></label>`;
+      return `<label>${escapeHtml(tx(label))}<textarea rows="1" data-ui-key="${escapeHtml(key)}" spellcheck="true">${escapeHtml(current)}</textarea></label>`;
     }).join('')}</div></fieldset>`
   ).join('');
 }
@@ -289,6 +1132,7 @@ function applyLanguage(shouldRender = true) {
     if (description) description.textContent = t('albumEmptyText');
   }
   el('searchInput').placeholder = t('searchPlaceholder');
+  refreshUiLocale();
   el('instagramLink').textContent = t('instagramLabel') + ' ↗';
   document.documentElement.style.setProperty('--view-photo-label', JSON.stringify(t('viewPhoto')));
   if (shouldRender) {
@@ -322,6 +1166,11 @@ function resetAutoSlide() {
 }
 function updateHighlightWindow(delta) {
   const count = getHighlights().length;
+  if (window.matchMedia('(max-width: 620px)').matches) {
+    setSlide((state.activeSlide + delta + count) % count);
+    resetAutoSlide();
+    return;
+  }
   const max = Math.max(0, count - 3);
   state.highlightOffset = Math.max(0, Math.min(max, state.highlightOffset + delta));
   // Make a newly revealed highlight active, so navigation provides immediate feedback.
@@ -368,7 +1217,7 @@ function finishBoot(warning = '') {
 }
 function setBootMessage(message) {
   const node = el('bootMessage');
-  if (node) node.textContent = message;
+  if (node) node.textContent = tx(message);
 }
 
 const ALBUM_PAGE_SIZE = 8;
@@ -504,6 +1353,7 @@ const normalizedPhotos = (album) => Array.isArray(album?.photos) ? album.photos 
 const capitalizeId = (index) => String(index + 1).padStart(2, '0');
 
 function toast(message, isError = false) {
+  message = translateSystemMessage(message);
   const target = el('toast');
   target.textContent = message;
   target.classList.toggle('is-error', isError);
@@ -573,21 +1423,21 @@ function checkProfilePhotoUrl() {
   else openLink.removeAttribute('href');
 
   if (!raw) {
-    status.textContent = 'Belum ada URL foto. Inisial nama akan ditampilkan.';
+    status.textContent = tx('Belum ada URL foto. Inisial nama akan ditampilkan.');
     status.dataset.status = 'idle';
     return;
   }
   if (!url) {
-    status.textContent = 'URL tidak valid. Gunakan URL publik HTTPS dari ImageKit.';
+    status.textContent = tx('URL tidak valid. Gunakan URL publik HTTPS dari ImageKit.');
     status.dataset.status = 'error';
     return;
   }
-  status.textContent = 'Sedang memeriksa apakah foto bisa dibuka...';
+  status.textContent = tx('Sedang memeriksa apakah foto bisa dibuka...');
   status.dataset.status = 'loading';
   loadImageUrl(url, 'thumb').then(usable => {
     if (current !== profilePreviewCounter) return;
     if (!usable) {
-      status.textContent = 'URL tidak berhasil dimuat. Periksa Copy URL, status publik, dan batas ukuran gambar di ImageKit.';
+      status.textContent = tx('URL tidak berhasil dimuat. Periksa Copy URL, status publik, dan batas ukuran gambar di ImageKit.');
       status.dataset.status = 'error';
       return;
     }
@@ -595,8 +1445,8 @@ function checkProfilePhotoUrl() {
     preview.hidden = false;
     fallback.hidden = true;
     status.textContent = usable === originalImageUrl(url)
-      ? 'Foto asli berhasil dimuat. Klik SIMPAN PERUBAHAN untuk menerapkannya.'
-      : 'Foto berhasil dimuat memakai URL alternatif. Klik SIMPAN PERUBAHAN.';
+      ? tx('Foto asli berhasil dimuat. Klik SIMPAN PERUBAHAN untuk menerapkannya.')
+      : tx('Foto berhasil dimuat memakai URL alternatif. Klik SIMPAN PERUBAHAN.');
     status.dataset.status = 'ok';
   });
 }
@@ -684,26 +1534,36 @@ function setSlide(index, initial = false) {
 }
 function renderHighlights() {
   const slides = getHighlights();
-  const visible = slides.slice(state.highlightOffset, state.highlightOffset + 3);
-  const items = visible.map((slide,index) => ({slide, index:state.highlightOffset + index}));
-  el('highlightList').innerHTML = items.map(({slide,index:i}) => `
+  const mobileHighlights = window.matchMedia('(max-width: 620px)').matches;
+  const visible = mobileHighlights ? slides : slides.slice(state.highlightOffset, state.highlightOffset + 3);
+  const items = visible.map((slide,index) => ({slide, index: mobileHighlights ? index : state.highlightOffset + index}));
+  const highlightList = el('highlightList');
+  const previousScroll = highlightList.scrollLeft;
+  highlightList.innerHTML = items.map(({slide,index:i}) => `
     <div class="highlight-item ${i === state.activeSlide ? 'is-active' : ''}">
       <button class="highlight-item__select" type="button" data-slide="${i}" aria-pressed="${i === state.activeSlide}">
         <span>${e(translateContent(slide,'label'))}</span><span class="highlight-item__number">${capitalizeId(i)}</span>
       </button>
-      ${state.admin ? `<button type="button" class="highlight-item__edit" data-edit-highlight="${i}" aria-label="Edit highlight ${i+1}">EDIT</button>` : ''}
+      ${state.admin ? `<button type="button" class="highlight-item__edit" data-edit-highlight="${i}" aria-label="${e(tx("EDIT HIGHLIGHT"))} ${i+1}">${e(t("editPhoto"))}</button>` : ''}
     </div>`).join('');
-  el('heroTeasers').innerHTML = items.map(({slide,index:i}) => `
-    <button class="hero-teaser ${i === state.activeSlide ? 'is-active' : ''}" type="button" data-slide="${i}" aria-pressed="${i === state.activeSlide}">
-      <span class="hero-teaser__number">${capitalizeId(i)} / ${e(t('selectedWork'))}</span>
-      <strong class="hero-teaser__title">${e(translateContent(slide,'cardTitle'))}</strong>
-      <span class="hero-teaser__description">${e(translateContent(slide,'cardDescription'))}</span>
-    </button>`).join('');
+  // Revisi 09: old Selected Work teaser cards are removed entirely.
+  // On phones the full strip is naturally scrollable via touch/swipe.
+  if (mobileHighlights) {
+    const active = highlightList.querySelector(`[data-slide="${state.activeSlide}"]`);
+    const item = active?.closest('.highlight-item');
+    if (item) {
+      const left = item.offsetLeft - highlightList.offsetLeft;
+      const right = left + item.offsetWidth;
+      if (left < previousScroll || right > previousScroll + highlightList.clientWidth) {
+        highlightList.scrollTo({left: Math.max(0, left - 12), behavior:'smooth'});
+      } else highlightList.scrollLeft = previousScroll;
+    }
+  }
   const total = slides.length;
   const status = el('highlightWindowStatus');
   status.textContent = `${capitalizeId(state.highlightOffset)}–${String(Math.min(total, state.highlightOffset+3)).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
   document.querySelectorAll('[data-highlight-nav]').forEach(button => {
-    button.disabled = total <= 3 || (Number(button.dataset.highlightNav) < 0 ? state.highlightOffset === 0 : state.highlightOffset >= total - 3);
+    button.disabled = !mobileHighlights && (total <= 3 || (Number(button.dataset.highlightNav) < 0 ? state.highlightOffset === 0 : state.highlightOffset >= total - 3));
   });
   el('addHighlightButton').textContent = t('addHighlight');
 }
@@ -945,14 +1805,14 @@ function renderLightbox() {
     el('lightboxImage').classList.remove('is-ready');
     setResilientImage(el('lightboxImage'), photo.url, 'large');
   }
-  el('lightboxImage').alt = translateContent(photo,'title') || 'Foto portofolio';
+  el('lightboxImage').alt = translateContent(photo,'title') || tx('Foto portofolio');
   el('lightboxCounter').textContent = `${album.title} · ${capitalizeId(state.activePhotoIndex)} / ${String(photos.length).padStart(2,'0')}`;
-  el('lightboxTitle').textContent = translateContent(photo,'title') || 'UNTITLED FRAME';
+  el('lightboxTitle').textContent = translateContent(photo,'title') || tx('UNTITLED FRAME');
   el('lightboxDescription').textContent = translateContent(photo,'description') || '';
   const meta = photo.exif || {};
   const fields = [
-    ['CAMERA', meta.camera], ['LENS', meta.lens], ['FOCAL LENGTH', meta.focalLength],
-    ['SHUTTER', meta.shutter], ['APERTURE', meta.aperture], ['ISO', meta.iso]
+    [tx('CAMERA'), meta.camera], [tx('LENS'), meta.lens], [tx('FOCAL LENGTH'), meta.focalLength],
+    [tx('SHUTTER'), meta.shutter], [tx('APERTURE'), meta.aperture], ['ISO', meta.iso]
   ].filter(([,value]) => value !== '' && value != null);
   el('lightboxExif').innerHTML = fields.length ? fields.map(([key,value]) =>
     `<div><dt>${e(key)}</dt><dd>${e(value)}</dd></div>`).join('')
@@ -1208,8 +2068,8 @@ function updateAmbientButton() {
   const playingNow = usable && ambientPlaying && !el('ambientAudio').paused;
   button.classList.toggle('is-playing', playingNow);
   button.setAttribute('aria-pressed', String(playingNow));
-  button.setAttribute('aria-label', playingNow ? 'Mute ambient music' : 'Play ambient music');
-  button.title = playingNow ? 'Mute ambient music' : 'Play ambient music';
+  button.setAttribute('aria-label', playingNow ? tx('Mute ambient music') : tx('Play ambient music'));
+  button.title = playingNow ? tx('Mute ambient music') : tx('Play ambient music');
 }
 async function startAmbientMusic({ auto = false } = {}) {
   const audio = el('ambientAudio');
@@ -1382,7 +2242,7 @@ async function startFirebase() {
     // When the configured Firestore is unavailable, never show an out-of-date
     // default portfolio as though it were the user's actual data.
     console.error('[Givi Shashin] Tidak dapat mengambil data Firestore terbaru:', error);
-    setBootMessage(`Unable to load the latest portfolio: ${friendlyError(error)}`);
+    setBootMessage(`${tx('Unable to load the latest portfolio:')} ${friendlyError(error)}`);
     el('bootRetry').hidden = false;
   }
 }
@@ -1417,7 +2277,7 @@ function friendlyError(error) {
     'permission-denied':'Akses ditolak oleh Firestore Security Rules.',
     'unavailable':'Layanan Firestore tidak tersedia. Periksa koneksi.'
   };
-  return explanations[code] || error?.message || 'Terjadi kesalahan tak dikenal.';
+  return explanations[code] ? tx(explanations[code]) : (error?.message ? translateSystemMessage(error.message) : tx('Terjadi kesalahan tak dikenal.'));
 }
 function requireAdmin() {
   if (!state.firebaseReady || !firebase.db || !state.admin || !firebase.auth?.currentUser) {
@@ -1432,7 +2292,7 @@ async function doLogin(event) {
   const message = el('loginError');
   message.hidden = true;
   if (!firebase.auth) {
-    message.textContent = 'Firebase belum dikonfigurasi. Isi firebaseConfig dalam app.js.';
+    message.textContent = tx('Firebase belum dikonfigurasi. Isi firebaseConfig dalam app.js.');
     message.hidden = false;
     return;
   }
@@ -1594,7 +2454,7 @@ function openHighlightEditor(index = 'new') {
   if (!isNew && !slide) return;
   const form = el('highlightForm');
   form.reset();
-  el('highlightModalTitle').textContent = isNew ? 'TAMBAH HIGHLIGHT' : `EDIT HIGHLIGHT ${capitalizeId(index)}`;
+  el('highlightModalTitle').textContent = isNew ? tx('TAMBAH HIGHLIGHT') : `${tx('EDIT HIGHLIGHT')} ${capitalizeId(index)}`;
   el('highlightIndex').value = index;
   form.elements.namedItem('imageUrl').value = slide?.imageUrl || '';
   highlightEditorDraft = structuredClone(slide?.translations || {});
@@ -1640,7 +2500,7 @@ async function deleteHighlight() {
   const index = Number(el('highlightIndex').value);
   const current = getHighlights();
   if (!Number.isInteger(index) || current.length <= 1 || !current[index]) return;
-  if (!window.confirm(`Hapus highlight ${capitalizeId(index)}?`)) return;
+  if (!window.confirm(`${tx("Hapus highlight")} ${capitalizeId(index)}?`)) return;
   const nextHighlights = current.filter((_,i) => i !== index);
   try {
     await firebase.fs.setDoc(firebase.fs.doc(firebase.db,'site_settings','main'), {
@@ -1657,7 +2517,7 @@ async function deleteHighlight() {
 // documents. This keeps the other preview albums visible after editing one.
 let demoSeedPromise = null;
 async function persistDemoAlbumsIfNeeded() {
-  if (!state.albumsLoaded) throw new Error('Daftar album masih dimuat. Coba lagi setelah beberapa saat.');
+  if (!state.albumsLoaded) throw new Error(tx('Daftar album masih dimuat. Coba lagi setelah beberapa saat.'));
   if (state.albums.length || state.site.albumsInitialized) return;
   if (!demoSeedPromise) {
     demoSeedPromise = (async () => {
@@ -1695,7 +2555,7 @@ function showAlbumLocale(language) {
 function openAlbumEditor(id = '') {
   if (!requireAdmin()) return;
   const album = id ? getAlbum(id) : null;
-  el('albumFormTitle').textContent = album ? 'EDIT ALBUM' : 'TAMBAH ALBUM';
+  el('albumFormTitle').textContent = album ? tx('EDIT ALBUM') : tx('TAMBAH ALBUM');
   el('albumForm').reset();
   el('albumId').value = album?.id || '';
   for (const key of ['category','coverUrl','sortOrder']) {
@@ -1744,7 +2604,7 @@ async function deleteAlbum(id) {
   if (!requireAdmin()) return;
   const album = getAlbum(id);
   if (!album) return;
-  if (!window.confirm(`Hapus album "${album.title}" beserta seluruh referensi fotonya? URL asli di ImageKit tidak akan terhapus.`)) return;
+  if (!window.confirm(`${tx("Hapus album")} "${album.title}" ${tx("beserta seluruh referensi fotonya? URL asli di ImageKit tidak akan terhapus.")}`)) return;
   try {
     await persistDemoAlbumsIfNeeded();
     await firebase.fs.setDoc(firebase.fs.doc(firebase.db,'site_settings','main'), {albumsInitialized: true}, {merge: true});
@@ -1782,7 +2642,7 @@ function openPhotoEditor(photoId = '') {
   const photo = normalizedPhotos(album).find(p => p.id === photoId);
   const form = el('photoForm');
   form.reset();
-  el('photoFormTitle').textContent = photo ? 'EDIT FOTO' : 'TAMBAH FOTO';
+  el('photoFormTitle').textContent = photo ? tx('EDIT FOTO') : tx('TAMBAH FOTO');
   el('photoAlbumId').value = album.id;
   el('photoId').value = photo?.id || '';
   for (const key of ['url','category']) form.elements.namedItem(key).value = photo?.[key] ?? '';
@@ -1836,7 +2696,7 @@ async function deletePhoto(photoId) {
   const album = getAlbum(state.activeAlbumId);
   if (!album) return;
   const photo = normalizedPhotos(album).find((p) => p.id === photoId);
-  if (!photo || !window.confirm(`Hapus referensi foto "${photo.title}" dari album?`)) return;
+  if (!photo || !window.confirm(`${tx("Hapus referensi foto")} "${photo.title}" ${state.language === "en" ? "from this album?" : state.language === "ja" ? "をこのアルバムから削除しますか？" : "dari album?"}`)) return;
   const photos = normalizedPhotos(album).filter((p) => p.id !== photoId);
   try {
     await persistDemoAlbumsIfNeeded();
@@ -1850,7 +2710,7 @@ async function deletePhoto(photoId) {
 async function importDemoContent() {
   if (!requireAdmin()) return;
   if (!state.albumsLoaded || state.albums.length) return toast('Import hanya tersedia saat koleksi albums kosong.', true);
-  if (!window.confirm('Publikasikan 4 album demo dan pengaturan halaman awal ke Firestore? Data akan dapat diedit setelah import.')) return;
+  if (!window.confirm(tx('Publikasikan 4 album demo dan pengaturan halaman awal ke Firestore? Data akan dapat diedit setelah import.'))) return;
   const button = el('adminImportDemo');
   button.disabled = true;
   try {
@@ -1947,7 +2807,6 @@ function attachEvents() {
   el('adminAddHighlight').addEventListener('click', () => openHighlightEditor('new'));
   el('deleteHighlightButton').addEventListener('click', deleteHighlight);
   el('highlightList').addEventListener('wheel', onHighlightWheel, {passive:false});
-  el('heroTeasers').addEventListener('wheel', onHighlightWheel, {passive:false});
   document.addEventListener('visibilitychange', resetAutoSlide);
   el('searchToggle').addEventListener('click', () => setSearchOpen(el('searchPanel').hidden));
   el('searchInput').addEventListener('input', (event) => {
@@ -1988,7 +2847,7 @@ function attachEvents() {
   carouselVp.addEventListener('click',event=>{
     if (carouselVp.dataset.recentDrag === 'true') {event.preventDefault();event.stopImmediatePropagation();delete carouselVp.dataset.recentDrag;}
   },true);
-  window.addEventListener('resize',()=>{if(!state.albumsExpanded)resetCarouselPosition();});
+  window.addEventListener('resize',()=>{if(!state.albumsExpanded)resetCarouselPosition();renderHighlights();});
   el('mobileToggle').addEventListener('click', () => {
     const open = !el('mainNav').classList.contains('is-open');
     el('mainNav').classList.toggle('is-open', open);
@@ -2057,21 +2916,21 @@ function validateImageField(input) {
   if (!value) return;
   const safe = safeUrl(value);
   if (!safe) {
-    target.textContent = 'URL tidak valid. Gunakan URL HTTPS publik.';
+    target.textContent = tx('URL tidak valid. Gunakan URL HTTPS publik.');
     target.dataset.status = 'error';
     return;
   }
-  target.textContent = 'Memeriksa gambar...';
+  target.textContent = tx('Memeriksa gambar...');
   target.dataset.status = 'loading';
   loadImageUrl(safe, input.id === 'siteStoryImage' || input.id === 'highlightImage' ? 'large' : 'thumb').then(usable => {
     if (imagePreviewVersions.get(input.id) !== version) return;
     if (!usable) {
-      target.textContent = 'Gagal dimuat. Periksa URL asli, izin publik, dan batas ImageKit.';
+      target.textContent = tx('Gagal dimuat. Periksa URL asli, izin publik, dan batas ImageKit.');
       target.dataset.status = 'error';
     } else {
       target.textContent = usable === originalImageUrl(safe)
-        ? '✓ Gambar asli berhasil dimuat.'
-        : '✓ Gambar berhasil dimuat dari URL alternatif.';
+        ? tx('✓ Gambar asli berhasil dimuat.')
+        : tx('✓ Gambar berhasil dimuat dari URL alternatif.');
       target.dataset.status = 'ok';
     }
   });
