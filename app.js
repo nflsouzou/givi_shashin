@@ -43,6 +43,10 @@ const DEFAULT_SITE = {
   profileRole: 'PHOTOGRAPHER · VISUAL STORYTELLER',
   profileBio: 'Saya mengabadikan manusia, perjalanan, dan cerita melalui cahaya.',
   profilePhotoUrl: '',
+  profilePhotoSizeDesktop: 140,
+  profilePhotoSizeMobile: 116,
+  profilePhotoPositionX: 50,
+  profilePhotoPositionY: 35,
   contactEmail: 'hello@example.com',
   instagramUrl: 'https://www.instagram.com/',
   storyEyebrow: 'THE ART OF OBSERVING',
@@ -1002,6 +1006,49 @@ const EXTRA_ADMIN_LOCALE = {
   "RELOAD ↗": "再読み込み ↗"
  }
 };
+// Revisi 12: profile frame controls and responsive navbar locale.
+const PROFILE_FRAME_LOCALE = {
+  en: {
+    'Pengaturan frame foto profil': 'PROFILE PHOTO FRAME',
+    'Preview perangkat': 'Preview device',
+    'Desktop': 'Desktop',
+    'Mobile': 'Mobile',
+    'Ukuran frame desktop': 'Desktop frame size',
+    'Ukuran frame HP': 'Mobile frame size',
+    'Posisi foto horizontal': 'Horizontal photo position',
+    'Posisi foto vertikal': 'Vertical photo position',
+    'Frame menyesuaikan tinggi section; nama dan bio otomatis bergeser di bawah foto.': 'The section grows with the photo frame; your name and bio remain below it.',
+    'RESET UKURAN FOTO ↺': 'RESET PHOTO FRAME ↺',
+    'Gunakan URL foto HTTPS publik. Ukuran dan posisi frame bisa diatur melalui slider di bawah ini.': 'Use a public HTTPS image URL. Adjust frame size and cropping using the sliders below.'
+  },
+  id: {
+    'Pengaturan frame foto profil': 'PENGATURAN FRAME FOTO PROFIL',
+    'Preview perangkat': 'Preview perangkat',
+    'Desktop': 'Desktop',
+    'Mobile': 'HP',
+    'Ukuran frame desktop': 'Ukuran frame desktop',
+    'Ukuran frame HP': 'Ukuran frame HP',
+    'Posisi foto horizontal': 'Posisi foto horizontal',
+    'Posisi foto vertikal': 'Posisi foto vertikal',
+    'Frame menyesuaikan tinggi section; nama dan bio otomatis bergeser di bawah foto.': 'Frame menyesuaikan tinggi section; nama dan bio otomatis bergeser di bawah foto.',
+    'RESET UKURAN FOTO ↺': 'RESET UKURAN FOTO ↺',
+    'Gunakan URL foto HTTPS publik. Ukuran dan posisi frame bisa diatur melalui slider di bawah ini.': 'Gunakan URL foto HTTPS publik. Ukuran dan posisi frame bisa diatur melalui slider di bawah ini.'
+  },
+  ja: {
+    'Pengaturan frame foto profil': 'プロフィール写真フレーム設定',
+    'Preview perangkat': 'プレビュー端末',
+    'Desktop': 'デスクトップ',
+    'Mobile': 'モバイル',
+    'Ukuran frame desktop': 'デスクトップの写真サイズ',
+    'Ukuran frame HP': 'モバイルの写真サイズ',
+    'Posisi foto horizontal': '写真の横位置',
+    'Posisi foto vertikal': '写真の縦位置',
+    'Frame menyesuaikan tinggi section; nama dan bio otomatis bergeser di bawah foto.': '写真サイズに合わせてセクションが広がり、名前と紹介文は写真の下に表示されます。',
+    'RESET UKURAN FOTO ↺': '写真フレームをリセット ↺',
+    'Gunakan URL foto HTTPS publik. Ukuran dan posisi frame bisa diatur melalui slider di bawah ini.': '公開HTTPS画像URLを使用してください。下のスライダーで写真の大きさと位置を調整できます。'
+  }
+};
+for (const lang of LANGUAGES) Object.assign(EXTRA_ADMIN_LOCALE[lang], PROFILE_FRAME_LOCALE[lang]);
 function tx(key) { return EXTRA_ADMIN_LOCALE[state.language]?.[key] ?? ADMIN_LOCALE[state.language]?.[key] ?? ADMIN_LOCALE.en[key] ?? key; }
 function translateSystemMessage(message) {
   if (typeof message !== 'string') return message;
@@ -1490,11 +1537,71 @@ function setHeadline(id, text) {
   el(id).innerHTML = clean.split(/\r?\n/).map(e).join('<br>') + '<span class="title-period">.</span>';
 }
 
+// Profile framing is persisted in site_settings/main and kept independent of typography.
+const PROFILE_FRAME_DEFAULTS = Object.freeze({
+  profilePhotoSizeDesktop: 140,
+  profilePhotoSizeMobile: 116,
+  profilePhotoPositionX: 50,
+  profilePhotoPositionY: 35
+});
+const PROFILE_FRAME_LIMITS = Object.freeze({
+  profilePhotoSizeDesktop: [80,240],
+  profilePhotoSizeMobile: [70,180],
+  profilePhotoPositionX: [0,100],
+  profilePhotoPositionY: [0,100]
+});
+function profileSetting(value,key) {
+  const [low,high] = PROFILE_FRAME_LIMITS[key];
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.min(high,Math.max(low,Math.round(n))) : PROFILE_FRAME_DEFAULTS[key];
+}
+function getProfileFrameValues(site=state.site) {
+  return Object.fromEntries(Object.keys(PROFILE_FRAME_DEFAULTS).map(key=>[
+    key, profileSetting(site?.[key] ?? PROFILE_FRAME_DEFAULTS[key],key)
+  ]));
+}
+function applyProfileFrame(site=state.site) {
+  const settings=getProfileFrameValues(site);
+  const strip=el('profile');
+  strip.style.setProperty('--profile-size-desktop',`${settings.profilePhotoSizeDesktop}px`);
+  strip.style.setProperty('--profile-size-mobile',`${settings.profilePhotoSizeMobile}px`);
+  strip.style.setProperty('--profile-position-x',`${settings.profilePhotoPositionX}%`);
+  strip.style.setProperty('--profile-position-y',`${settings.profilePhotoPositionY}%`);
+}
+function syncProfileFrameEditor(settings=state.site) {
+  const values=getProfileFrameValues(settings);
+  for(const [key,value] of Object.entries(values)) el('siteForm').elements.namedItem(key).value=value;
+  updateProfileFramePreview();
+}
+function updateProfileFramePreview() {
+  const form=el('siteForm');
+  const values=Object.fromEntries(Object.keys(PROFILE_FRAME_DEFAULTS).map(key=>[
+    key,profileSetting(form.elements.namedItem(key).value,key)
+  ]));
+  const device=el('profileFramePreviewDevice').value;
+  const size=device==='mobile'?values.profilePhotoSizeMobile:values.profilePhotoSizeDesktop;
+  const avatar=el('profileFrameLiveAvatar');
+  avatar.style.width=`${size}px`;
+  avatar.style.height=`${size}px`;
+  avatar.style.setProperty('--profile-position-x',`${values.profilePhotoPositionX}%`);
+  avatar.style.setProperty('--profile-position-y',`${values.profilePhotoPositionY}%`);
+  el('profileSizeDesktopOut').textContent=`${values.profilePhotoSizeDesktop} px`;
+  el('profileSizeMobileOut').textContent=`${values.profilePhotoSizeMobile} px`;
+  el('profilePositionXOut').textContent=`${values.profilePhotoPositionX}%`;
+  el('profilePositionYOut').textContent=`${values.profilePhotoPositionY}%`;
+  const name=String(form.elements.namedItem('profileName').value||state.site.profileName||'GIVI SHASHIN');
+  el('profileFrameLiveName').textContent=name;
+  const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'GS';
+  el('profileFrameLiveInitials').textContent=initials;
+  el('profileFrameLiveRole').textContent=form.elements.namedItem('profileRole').value||'PHOTOGRAPHER';
+  el('profileFrameLiveBio').textContent=form.elements.namedItem('profileBio').value||'';
+}
 // Profile uses the same robust original-first loader as every other image.
 // The initials appear only when neither the original nor the optional fallback works.
 let avatarLoadVersion = 0;
 function renderProfile() {
   const site = state.site;
+  applyProfileFrame(site);
   const name = String(site.profileName || DEFAULT_SITE.profileName).trim();
   el('profileName').textContent = name;
   el('profileRole').textContent = translateContent(site, 'profileRole') || DEFAULT_SITE.profileRole;
@@ -1532,6 +1639,7 @@ let profilePreviewDebounce;
 function checkProfilePhotoUrl() {
   const input = el('siteProfilePhoto');
   const preview = el('profileUrlPreview');
+  const frameImage = el('profileFrameLiveImage');
   const fallback = el('profileUrlPreviewFallback');
   const status = el('profileUrlStatus');
   const openLink = el('profileUrlOpen');
@@ -1539,6 +1647,9 @@ function checkProfilePhotoUrl() {
   const raw = input.value.trim();
   const url = safeUrl(raw);
   preview.hidden = true;
+  frameImage.hidden = true;
+  frameImage.removeAttribute('src');
+  el('profileFrameLiveInitials').hidden = false;
   fallback.hidden = false;
   openLink.hidden = !url;
   if (url) openLink.href = url;
@@ -1564,6 +1675,9 @@ function checkProfilePhotoUrl() {
       return;
     }
     preview.src = usable;
+    frameImage.src = usable;
+    frameImage.hidden = false;
+    el('profileFrameLiveInitials').hidden = true;
     preview.hidden = false;
     fallback.hidden = true;
     status.textContent = usable === originalImageUrl(url)
@@ -2506,6 +2620,7 @@ function openSiteEditor() {
   siteEditorCurrentLanguage = state.language;
   el('siteEditLanguage').value = state.language;
   showSiteLocale(state.language);
+  syncProfileFrameEditor();
   checkProfilePhotoUrl();
   openModal('siteModal');
   validateVisibleImageFields('siteModal');
@@ -2523,6 +2638,7 @@ async function saveSite(event) {
   // Maintain old fields for backward compatibility with prior website releases.
   data.contactEmail = data.contacts.find(x=>x.type==='email' && isEmailAddress(x.value))?.value || '';
   data.instagramUrl = data.contacts.find(x=>x.type==='instagram' && contactUrl(x.target || x.value))?.target || data.contacts.find(x=>x.type==='instagram' && contactUrl(x.value))?.value || '';
+  for (const key of Object.keys(PROFILE_FRAME_DEFAULTS)) data[key]=profileSetting(data[key],key);
   data.musicEnabled = el('siteMusicEnabled').checked;
   data.musicVolume = Math.min(100,Math.max(0,Number(data.musicVolume || 0)));
   data.accentColor = HEX_COLOR.test(String(data.accentColor)) ? data.accentColor.toUpperCase() : '#E11D48';
@@ -3046,6 +3162,15 @@ function attachEvents() {
     profilePreviewDebounce = setTimeout(checkProfilePhotoUrl, 280);
   });
   el('siteProfilePhoto').addEventListener('change', checkProfilePhotoUrl);
+  el('profileFrameEditor').addEventListener('input',event=>{
+    if(event.target.matches('input[type="range"]')) updateProfileFramePreview();
+  });
+  el('profileFramePreviewDevice').addEventListener('change',updateProfileFramePreview);
+  for (const id of ['siteProfileName','siteProfileRole','siteProfileBio']) {
+    el(id).addEventListener('input', updateProfileFramePreview);
+  }
+  el('resetProfileFrame').addEventListener('click',()=>syncProfileFrameEditor(PROFILE_FRAME_DEFAULTS));
+
   el('editGalleryAlbum').addEventListener('click', () => openAlbumEditor(state.activeAlbumId));
   el('adminEditSite').addEventListener('click', openSiteEditor);
   el('adminAddAlbum').addEventListener('click', () => openAlbumEditor());
