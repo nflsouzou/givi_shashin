@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="./style.css?v=20261130-revisi11-v1" rel="stylesheet"/>
+<link href="./style.css?v=20261130-revisi12-v1" rel="stylesheet"/>
 <style>body.is-booting #siteShell { visibility:hidden; } .boot-screen {position:fixed;inset:0;z-index:9999;background:#0B0E14;color:#F8FAFC;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;font:700 12px/1.5 Arial,sans-serif;letter-spacing:.2em}.boot-screen__mark{height:24px;width:24px;border:2px solid var(--accent,#e11d48);transform:rotate(45deg);animation:bootSpin 1.8s ease-in-out infinite}.boot-screen span{color:#94a3b8;font-size:10px;letter-spacing:.09em}.boot-screen button{border:1px solid var(--accent,#e11d48);background:transparent;color:white;padding:10px 18px}@keyframes bootSpin{50%{transform:rotate(135deg) scale(.8)}}</style>
 </head>
 <body class="is-booting">
@@ -36,18 +36,18 @@
 <a class="nav__link" data-i18n="navContact" href="#contact">CONTACT</a>
 </nav>
 <div class="header-actions">
-<button aria-label="Turn on ambient music" aria-pressed="false" class="icon-button ambient-toggle" hidden="" id="ambientToggle" title="Ambient music off" type="button">
-<svg aria-hidden="true" class="ambient-toggle__off" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6m0-6-5 6"></path></svg>
-<svg aria-hidden="true" class="ambient-toggle__on" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
-</button>
 <label class="sr-only" for="languageSelect">Website language</label>
 <select aria-label="Website language" data-l10n-aria="Website language" class="language-select" id="languageSelect">
 <option value="en">EN</option><option value="id">ID</option><option value="ja">日本語</option>
 </select>
+<button aria-label="Turn on ambient music" aria-pressed="false" class="icon-button ambient-toggle" hidden="" id="ambientToggle" title="Ambient music off" type="button">
+<svg aria-hidden="true" class="ambient-toggle__off" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6m0-6-5 6"></path></svg>
+<svg aria-hidden="true" class="ambient-toggle__on" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+</button>
 <button aria-controls="searchPanel" aria-expanded="false" aria-label="Cari dan filter album" class="icon-button" data-l10n-aria="Cari dan filter album" id="searchToggle" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
 </button>
-<button aria-label="Login admin" class="icon-button icon-button--quiet" data-l10n-aria="Login admin" id="loginTrigger" title="Admin login" type="button">
+<button aria-label="Login admin" class="icon-button" data-l10n-aria="Login admin" id="loginTrigger" title="Admin login" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><rect height="11" rx="2" width="15" x="4.5" y="10.5"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg>
 </button>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu" class="icon-button mobile-toggle" data-l10n-aria="Buka menu" id="mobileToggle" type="button">
@@ -303,7 +303,40 @@
 <a hidden="" href="#" id="profileUrlOpen" rel="noopener noreferrer" target="_blank"><span data-l10n="BUKA FOTO ASLI ↗">BUKA FOTO ASLI ↗</span></a>
 </div>
 </div>
-<p class="field-hint"><span data-l10n="Foto akan tampil dalam lingkaran 140px (desktop) / 116px (HP). Gunakan URL publik asli dari ImageKit; website mengutamakan URL asli, dengan alternatif otomatis jika diperlukan.">Foto akan tampil dalam lingkaran 140px (desktop) / 116px (HP). Gunakan URL publik asli dari ImageKit; website mengutamakan URL asli, dengan alternatif otomatis jika diperlukan.</span></p>
+<p class="field-hint"><span data-l10n="Gunakan URL foto HTTPS publik. Ukuran dan posisi frame bisa diatur melalui slider di bawah ini.">Gunakan URL foto HTTPS publik. Ukuran dan posisi frame bisa diatur melalui slider di bawah ini.</span></p>
+<div class="profile-frame-editor" id="profileFrameEditor">
+  <div class="profile-frame-editor__head">
+    <strong data-l10n="Pengaturan frame foto profil">Pengaturan frame foto profil</strong>
+    <label class="profile-frame-editor__device-label" for="profileFramePreviewDevice">
+      <span data-l10n="Preview perangkat">Preview perangkat</span>
+      <select id="profileFramePreviewDevice" aria-label="Preview perangkat" data-l10n-aria="Preview perangkat">
+        <option value="desktop" data-l10n="Desktop">Desktop</option>
+        <option value="mobile" data-l10n="Mobile">Mobile</option>
+      </select>
+    </label>
+  </div>
+  <div class="profile-frame-editor__stage" id="profileFrameLiveStage">
+    <div class="profile-frame-editor__avatar" id="profileFrameLiveAvatar">
+      <img id="profileFrameLiveImage" alt="Profile photo preview" hidden=""/>
+      <span id="profileFrameLiveInitials" aria-hidden="true">GS</span>
+    </div>
+    <strong class="profile-frame-editor__name" id="profileFrameLiveName">GIVI SHASHIN</strong>
+    <p class="profile-frame-editor__role" id="profileFrameLiveRole">PHOTOGRAPHER · VISUAL STORYTELLER</p>
+    <p class="profile-frame-editor__bio" id="profileFrameLiveBio">Short photographer bio</p>
+  </div>
+  <div class="profile-frame-editor__controls">
+    <label for="siteProfileSizeDesktop"><span data-l10n="Ukuran frame desktop">Ukuran frame desktop</span> <output id="profileSizeDesktopOut" for="siteProfileSizeDesktop">140 px</output></label>
+    <input id="siteProfileSizeDesktop" name="profilePhotoSizeDesktop" type="range" min="80" max="240" step="2" value="140"/>
+    <label for="siteProfileSizeMobile"><span data-l10n="Ukuran frame HP">Ukuran frame HP</span> <output id="profileSizeMobileOut" for="siteProfileSizeMobile">116 px</output></label>
+    <input id="siteProfileSizeMobile" name="profilePhotoSizeMobile" type="range" min="70" max="180" step="2" value="116"/>
+    <label for="siteProfilePositionX"><span data-l10n="Posisi foto horizontal">Posisi foto horizontal</span> <output id="profilePositionXOut" for="siteProfilePositionX">50%</output></label>
+    <input id="siteProfilePositionX" name="profilePhotoPositionX" type="range" min="0" max="100" step="1" value="50"/>
+    <label for="siteProfilePositionY"><span data-l10n="Posisi foto vertikal">Posisi foto vertikal</span> <output id="profilePositionYOut" for="siteProfilePositionY">35%</output></label>
+    <input id="siteProfilePositionY" name="profilePhotoPositionY" type="range" min="0" max="100" step="1" value="35"/>
+    <p class="field-hint" data-l10n="Frame menyesuaikan tinggi section; nama dan bio otomatis bergeser di bawah foto.">Frame menyesuaikan tinggi section; nama dan bio otomatis bergeser di bawah foto.</p>
+    <button type="button" class="outline-button profile-frame-editor__reset" id="resetProfileFrame"><span data-l10n="RESET UKURAN FOTO ↺">RESET UKURAN FOTO ↺</span></button>
+  </div>
+</div>
 <div class="editor-divider"><span><span data-l10n="FEATURED STORY &amp; KONTAK">FEATURED STORY &amp; KONTAK</span></span></div>
 <label for="siteStoryEyebrow"><span data-l10n="Label kecil section story">Label kecil section story</span></label><input id="siteStoryEyebrow" maxlength="80" name="storyEyebrow"/>
 <label for="siteStoryTitle"><span data-l10n="Judul story (gunakan Enter untuk baris baru)">Judul story (gunakan Enter untuk baris baru)</span></label><textarea id="siteStoryTitle" maxlength="110" name="storyTitle" required="" rows="2"></textarea>
@@ -381,6 +414,6 @@
 </div>
 <audio id="ambientAudio" loop="" playsinline="" preload="none"></audio>
 <div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div>
-<script src="./app.js?v=20261130-revisi11-v1" type="module"></script>
+<script src="./app.js?v=20261130-revisi12-v1" type="module"></script>
 </body>
 </html>
