@@ -991,3 +991,76 @@ body {overflow-x:clip;}
 }
 .modal--contacts .modal-close{border-radius:3px;border-color:var(--accent);background:rgba(11,14,20,.85);width:36px;height:36px;}
 .modal--contacts .modal-close:hover{background:rgb(var(--accent-rgb) / .18);}
+
+/* =======================================================================
+   REVISION 12 — profile photo framing & consistent navbar controls
+   CSS variables are set by renderProfile() from Firestore and by editor.
+   The profile section has no fixed height: it grows with the frame.
+   ======================================================================= */
+.profile-strip {
+  --profile-size-desktop:140px;
+  --profile-size-mobile:116px;
+  --profile-position-x:50%;
+  --profile-position-y:35%;
+}
+.profile-strip__inner { height:auto; min-height:0; }
+.profile-strip__avatar {
+  width:var(--profile-size-desktop);
+  height:var(--profile-size-desktop);
+  min-width:0;
+  min-height:0;
+  flex-shrink:0;
+  transition:width .22s ease,height .22s ease;
+}
+.profile-strip__avatar img { object-fit:cover; object-position:var(--profile-position-x) var(--profile-position-y); }
+.profile-strip h2,.profile-strip__role,.profile-strip__bio {position:relative;flex-shrink:0;}
+@media(max-width:620px) {
+  .profile-strip__avatar {width:var(--profile-size-mobile);height:var(--profile-size-mobile);}
+}
+/* All circular controls in the navbar share the same white outline. */
+.site-header .header-actions > .icon-button,
+.site-header .header-actions > .ambient-toggle {
+  border:1px solid rgba(248,250,252,.63);
+  color:#f8fafc;
+  background:rgba(11,14,20,.18);
+  border-radius:50%;
+}
+.site-header .header-actions > .icon-button:hover,
+.site-header .header-actions > .ambient-toggle:hover,
+.site-header .header-actions > .icon-button:focus-visible,
+.site-header .header-actions > .ambient-toggle:focus-visible {
+  border-color:#fff;
+  background:rgba(255,255,255,.12);
+  outline-offset:3px;
+}
+.site-header .header-actions > .ambient-toggle.is-playing {color:var(--accent);border-color:rgba(248,250,252,.63);}
+/* Configurable live frame editor: avatar and text remain in normal layout. */
+.profile-frame-editor {border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:16px;margin:15px 0 22px;background:rgba(7,11,18,.3);display:grid;gap:14px;}
+.profile-frame-editor__head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.profile-frame-editor__head strong {color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase;}
+.profile-frame-editor__device-label {margin:0;display:flex;align-items:center;gap:8px;}
+.profile-frame-editor__device-label select {width:auto;min-width:110px;margin:0;padding:9px 12px;min-height:37px;}
+.profile-frame-editor__stage {padding:20px 12px;min-height:170px;border:1px solid rgba(148,163,184,.18);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:visible;text-align:center;background:linear-gradient(180deg,#0b0e14,#111b28);}
+.profile-frame-editor__avatar {position:relative;flex:0 0 auto;width:140px;height:140px;border:3px solid var(--accent);background:#202a3a;border-radius:50%;overflow:hidden;display:grid;place-items:center;transition:width .18s ease,height .18s ease;}
+.profile-frame-editor__avatar img {width:100%;height:100%;object-fit:cover;object-position:var(--profile-position-x,50%) var(--profile-position-y,35%);position:absolute;inset:0;}
+.profile-frame-editor__avatar img[hidden],.profile-frame-editor__avatar span[hidden] {display:none!important;}
+.profile-frame-editor__avatar span {font-family:var(--display);font-size:clamp(28px,7vw,52px);color:#fff;font-weight:800;}
+.profile-frame-editor__name {font-family:var(--display);font-size:25px;letter-spacing:.05em;margin-top:6px;overflow-wrap:anywhere;line-height:1.1;}
+.profile-frame-editor__role {font-size:11px;color:#cbd5e1;letter-spacing:.04em;line-height:1.4;margin:0;overflow-wrap:anywhere;}
+.profile-frame-editor__bio {font-size:12px;color:#94a3b8;max-width:460px;line-height:1.6;margin:0;overflow-wrap:anywhere;}
+.profile-frame-editor__controls {display:grid;gap:7px;}
+.profile-frame-editor__controls > label {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;font-weight:700;font-size:12px;}
+.profile-frame-editor__controls output {font-variant-numeric:tabular-nums;color:var(--accent);}
+.profile-frame-editor__controls > input[type=range] {width:100%;accent-color:var(--accent);cursor:pointer;}
+.profile-frame-editor__controls .field-hint {margin:10px 0 0;}
+.profile-frame-editor__reset {justify-self:start;margin-top:4px;}
+@media(max-width:620px) {
+  .profile-frame-editor {padding:12px;}
+  .profile-frame-editor__head {align-items:flex-start;}
+  .profile-frame-editor__device-label {width:100%;justify-content:space-between;}
+  .profile-frame-editor__stage {padding:15px 7px;}
+  .profile-frame-editor__name {font-size:22px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .profile-strip__avatar,.profile-frame-editor__avatar {transition:none;}
+}
