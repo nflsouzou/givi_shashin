@@ -1133,7 +1133,7 @@ function applyLanguage(shouldRender = true) {
   }
   el('searchInput').placeholder = t('searchPlaceholder');
   refreshUiLocale();
-  el('instagramLink').textContent = t('instagramLabel') + ' ↗';
+  refreshContactsLocale();
   document.documentElement.style.setProperty('--view-photo-label', JSON.stringify(t('viewPhoto')));
   if (shouldRender) {
     renderBrandAndStory();
@@ -1273,6 +1273,128 @@ function originalImageUrl(rawUrl) {
   url.pathname = url.pathname.replace(/\/tr:[^/]+(?=\/)/g, '');
   return url.href;
 }
+
+// Revisi 11 — dynamic contact list. Existing installations with legacy
+// contactEmail/instagramUrl retain those entries until the admin saves changes.
+const CONTACT_WORDS = {
+  en: {editorHeading:'CONTACT MANAGEMENT',editorHint:'Add, remove or reorder contact methods. Display values and click actions are configurable.',addContact:'ADD CONTACT',editorLimit:'The first 3 contacts are displayed. Show More opens the full contact list.',type:'Type',label:'Label',value:'Address / Number / URL',action:'Click action',target:'Optional target URL',moveUp:'Move up',moveDown:'Move down',remove:'Remove contact',auto:'Automatic',link:'Open hyperlink',whatsapp:'Open WhatsApp',copy:'Copy to clipboard',none:'No action',email:'Email',instagram:'Instagram',phone:'Phone / WhatsApp',website:'Website',behance:'Behance',pinterest:'Pinterest',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',custom:'Custom',showMore:'SHOW MORE',allContacts:'ALL CONTACTS',moreEyebrow:'CONNECT WITH ME',copied:'Copied to clipboard',copyFailed:'Unable to copy. Please copy manually.',invalidContact:'Please check contact details and HTTPS URLs.',maxContacts:'Maximum 50 contact methods.',noContacts:'No contact methods available yet.',visitContact:'Open contact',copyContact:'Copy contact',noAction:'No action configured'},
+  id: {editorHeading:'KELOLA KONTAK',editorHint:'Tambah, hapus, atau atur urutan kontak. Atur informasi yang tampil dan aksi saat diklik.',addContact:'TAMBAH KONTAK',editorLimit:'Tiga kontak pertama ditampilkan. Show More membuka seluruh daftar kontak.',type:'Jenis',label:'Nama kontak',value:'Alamat / Nomor / URL',action:'Aksi saat diklik',target:'URL tujuan (opsional)',moveUp:'Naikkan',moveDown:'Turunkan',remove:'Hapus kontak',auto:'Otomatis',link:'Buka hyperlink',whatsapp:'Buka WhatsApp',copy:'Salin ke clipboard',none:'Tanpa aksi',email:'Email',instagram:'Instagram',phone:'Telepon / WhatsApp',website:'Website',behance:'Behance',pinterest:'Pinterest',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',custom:'Lainnya',showMore:'LIHAT LAINNYA',allContacts:'SEMUA KONTAK',moreEyebrow:'HUBUNGI SAYA',copied:'Berhasil disalin',copyFailed:'Gagal menyalin. Silakan salin manual.',invalidContact:'Periksa kembali informasi kontak dan URL HTTPS.',maxContacts:'Maksimal 50 metode kontak.',noContacts:'Belum ada kontak.',visitContact:'Buka kontak',copyContact:'Salin kontak',noAction:'Tidak ada aksi'},
+  ja: {editorHeading:'連絡先の管理',editorHint:'連絡先の追加・削除・並べ替え、表示内容とクリック時の操作を設定できます。',addContact:'連絡先を追加',editorLimit:'最初の3件を表示し、残りは「もっと見る」から開けます。',type:'種類',label:'表示名',value:'メール・電話番号・URL',action:'クリック時の操作',target:'リンク先URL（任意）',moveUp:'上へ',moveDown:'下へ',remove:'削除',auto:'自動',link:'リンクを開く',whatsapp:'WhatsAppを開く',copy:'クリップボードにコピー',none:'操作なし',email:'メール',instagram:'Instagram',phone:'電話 / WhatsApp',website:'ウェブサイト',behance:'Behance',pinterest:'Pinterest',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',custom:'カスタム',showMore:'もっと見る',allContacts:'すべての連絡先',moreEyebrow:'お問い合わせ',copied:'コピーしました',copyFailed:'コピーできませんでした。手動でコピーしてください。',invalidContact:'入力内容とHTTPSのリンクを確認してください。',maxContacts:'連絡先は最大50件です。',noContacts:'連絡先が登録されていません。',visitContact:'連絡先を開く',copyContact:'コピー',noAction:'アクションなし'}
+};
+const CONTACT_TYPES = ['email','instagram','phone','website','behance','pinterest','youtube','tiktok','linkedin','custom'];
+const CONTACT_ACTIONS = ['auto','link','whatsapp','copy','none'];
+let contactEditorDraft = [];
+let contactIdSequence = 0;
+const ct = key => CONTACT_WORDS[state.language]?.[key] || CONTACT_WORDS.en[key] || key;
+const contactId = () => `contact-${Date.now().toString(36)}-${(++contactIdSequence).toString(36)}`;
+const isEmailAddress = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
+const cleanPhone = value => String(value || '').replace(/[^0-9]/g,'');
+function contactUrl(value) {
+  const raw = String(value||'').trim();
+  if (!raw) return '';
+  const input = /^https:\/\//i.test(raw) ? raw : /^(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[\/:?#]|$)/i.test(raw) ? `https://${raw}` : '';
+  return input ? safeUrl(input) : '';
+}
+function validContact(raw) {
+  const type = CONTACT_TYPES.includes(raw?.type) ? raw.type : 'custom';
+  const action = CONTACT_ACTIONS.includes(raw?.action) ? raw.action : 'auto';
+  return {id:String(raw?.id||contactId()).slice(0,80),type,label:String(raw?.label||'').trim().slice(0,90),value:String(raw?.value||'').trim().slice(0,250),action,target:String(raw?.target||'').trim().slice(0,600)};
+}
+function getContacts(site = state.site) {
+  if (Array.isArray(site.contacts)) return site.contacts.slice(0,50).map(validContact);
+  const legacy=[];
+  if (isEmailAddress(site.contactEmail)) legacy.push(validContact({id:'legacy-email',type:'email',label:'Email',value:site.contactEmail,action:'auto'}));
+  if (contactUrl(site.instagramUrl)) legacy.push(validContact({id:'legacy-instagram',type:'instagram',label:'Instagram',value:site.instagramUrl,action:'auto'}));
+  return legacy;
+}
+const typeIcon = type => ({email:'✉',instagram:'◎',phone:'◌',website:'↗',behance:'Bē',pinterest:'P',youtube:'▶',tiktok:'♪',linkedin:'in',custom:'↗'}[type]||'↗');
+function contactDestination(item) {
+  const value=String(item.value||'').trim();
+  const target=contactUrl(item.target);
+  if (item.action === 'none') return {kind:'none'};
+  if (item.action === 'copy') return {kind:'copy',value};
+  if (item.action === 'whatsapp') {
+    if (target) return {kind:'link',url:target};
+    const digits = cleanPhone(value);
+    return digits.length>=8 && digits.length<=15 ? {kind:'link',url:`https://wa.me/${digits}`} : {kind:'copy',value};
+  }
+  if (item.action === 'link') {
+    const url=target || contactUrl(value);
+    return url ? {kind:'link',url} : {kind:'none'};
+  }
+  if (item.type === 'email') {
+    return isEmailAddress(value) ? {kind:'mail',url:`mailto:${value}`} : {kind:'none'};
+  }
+  if (item.type === 'phone') {
+    return target ? {kind:'link',url:target} : {kind:'copy',value};
+  }
+  const url = target || contactUrl(value);
+  return url ? {kind:'link',url} : {kind:'none'};
+}
+function contactHtml(item) {
+  const label=item.label || ct(item.type);
+  const action=contactDestination(item);
+  const inner=`<span class="contact-entry__icon" aria-hidden="true">${escapeHtml(typeIcon(item.type))}</span><span class="contact-entry__text"><strong>${escapeHtml(label)}</strong><small>${escapeHtml(item.value)}</small></span>${action.kind==='link'||action.kind==='mail'?'<span class="contact-entry__arrow" aria-hidden="true">↗</span>':action.kind==='copy'?'<span class="contact-entry__arrow" aria-hidden="true">⧉</span>':''}`;
+  if (action.kind==='link'||action.kind==='mail') return `<a class="contact-entry" href="${escapeHtml(action.url)}" ${action.kind==='link'?'target="_blank" rel="noopener noreferrer"':''} aria-label="${escapeHtml(label)}: ${escapeHtml(item.value)}">${inner}</a>`;
+  if (action.kind==='copy') return `<button class="contact-entry" type="button" data-copy-contact="${escapeHtml(item.value)}" aria-label="${escapeHtml(ct('copyContact'))}: ${escapeHtml(item.value)}">${inner}</button>`;
+  return `<div class="contact-entry contact-entry--static">${inner}</div>`;
+}
+function renderContacts() {
+  const contacts=getContacts();
+  el('publicContactList').innerHTML=contacts.slice(0,3).map(contactHtml).join('');
+  el('allContactList').innerHTML=contacts.map(contactHtml).join('') || `<p class="field-hint">${escapeHtml(ct('noContacts'))}</p>`;
+  const more=el('contactShowMore');
+  more.hidden=contacts.length<=3;
+  el('contactShowMoreLabel').textContent=`${ct('showMore')} (${contacts.length-3})`;
+}
+function contactEditorOption(value, selected, text) {
+  return `<option value="${escapeHtml(value)}" ${value===selected?'selected':''}>${escapeHtml(text)}</option>`;
+}
+function renderContactEditor() {
+  el('contactEditor').innerHTML=contactEditorDraft.map((contact,index)=>`<fieldset class="contact-editor__item" data-contact-index="${index}">
+   <legend>${String(index+1).padStart(2,'0')} · ${escapeHtml(contact.label || ct(contact.type))}</legend>
+   <div class="contact-editor__row"><label>${escapeHtml(ct('type'))}<select data-contact-field="type">${CONTACT_TYPES.map(k=>contactEditorOption(k,contact.type,ct(k))).join('')}</select></label>
+   <label>${escapeHtml(ct('label'))}<input type="text" maxlength="90" data-contact-field="label" value="${escapeHtml(contact.label)}" placeholder="${escapeHtml(ct(contact.type))}"></label></div>
+   <label>${escapeHtml(ct('value'))}<input type="text" maxlength="250" data-contact-field="value" value="${escapeHtml(contact.value)}" placeholder="name@example.com / +62 8... / https://..."></label>
+   <div class="contact-editor__row"><label>${escapeHtml(ct('action'))}<select data-contact-field="action">${CONTACT_ACTIONS.map(k=>contactEditorOption(k,contact.action,ct(k))).join('')}</select></label>
+   <label>${escapeHtml(ct('target'))}<input type="text" maxlength="600" data-contact-field="target" value="${escapeHtml(contact.target)}" placeholder="https://wa.me/... / https://..."></label></div>
+   <div class="contact-editor__actions"><button type="button" data-contact-order="-1" data-contact-index="${index}" ${index===0?'disabled':''} aria-label="${escapeHtml(ct('moveUp'))}">↑ ${escapeHtml(ct('moveUp'))}</button><button type="button" data-contact-order="1" data-contact-index="${index}" ${index===contactEditorDraft.length-1?'disabled':''} aria-label="${escapeHtml(ct('moveDown'))}">↓ ${escapeHtml(ct('moveDown'))}</button><button type="button" class="contact-editor__remove" data-contact-remove="${index}" aria-label="${escapeHtml(ct('remove'))}">− ${escapeHtml(ct('remove'))}</button></div>
+  </fieldset>`).join('');
+}
+function captureContactEditor() {
+  el('contactEditor').querySelectorAll('[data-contact-index].contact-editor__item').forEach(item=>{
+    const index=Number(item.dataset.contactIndex);
+    const entry=contactEditorDraft[index];
+    if (!entry) return;
+    item.querySelectorAll('[data-contact-field]').forEach(input=>entry[input.dataset.contactField]=input.value);
+  });
+}
+function validateContacts(contacts) {
+  for (const item of contacts) {
+    if (!item.value) return false;
+    if (item.type==='email' && !isEmailAddress(item.value) && item.action==='auto') return false;
+    if (item.target && !contactUrl(item.target)) return false;
+    if (['link'].includes(item.action) && !contactUrl(item.target || item.value)) return false;
+    if (item.action==='auto' && item.type!=='email' && item.type!=='phone' && !contactUrl(item.target || item.value)) return false;
+  }
+  return true;
+}
+function refreshContactsLocale() {
+  document.querySelectorAll('[data-contact-i18n]').forEach(node=>{node.textContent=ct(node.dataset.contactI18n)});
+  if (el('siteModal') && !el('siteModal').hidden) { captureContactEditor();renderContactEditor(); }
+  renderContacts();
+}
+async function copyContact(value) {
+  try {
+    if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(String(value||''));
+    toast(ct('copied'));
+  } catch {
+    // Some embedded browsers (e.g. in-app webviews) restrict the clipboard.
+    toast(`${ct('copyFailed')} ${value}`,true);
+  }
+}
+
 function imagekitUrl(rawUrl, mode = 'thumb') {
   const original = originalImageUrl(rawUrl);
   if (!original) return '';
@@ -1467,10 +1589,7 @@ function renderBrandAndStory() {
   el('storyThumbs').innerHTML = thumbs.map((url, i) =>
     `<div class="showcase-thumb"><img loading="lazy" ${resilientImageAttrs(url)} alt="Preview story ${i + 1}"></div>`
   ).join('');
-  const email = String(site.contactEmail || '').trim();
-  el('contactEmail').href = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    ? `mailto:${encodeURIComponent(email)}` : 'mailto:hello@example.com';
-  el('instagramLink').href = safeUrl(site.instagramUrl, 'https://www.instagram.com/');
+  renderContacts();
 }
 
 function getHighlights() {
@@ -2368,10 +2487,12 @@ function showSiteLocale(language) {
 function openSiteEditor() {
   if (!requireAdmin()) return;
   const form = el('siteForm');
-  for (const key of ['brandName','contactEmail','profileName','profilePhotoUrl','storyImageUrl']) {
+  contactEditorDraft = structuredClone(getContacts());
+  renderContactEditor();
+  for (const key of ['brandName','profileName','profilePhotoUrl','storyImageUrl']) {
     if (form.elements.namedItem(key)) form.elements.namedItem(key).value = state.site[key] || '';
   }
-  for (const key of ['instagramUrl','storyThumbOneUrl','storyThumbTwoUrl']) {
+  for (const key of ['storyThumbOneUrl','storyThumbTwoUrl']) {
     form.elements.namedItem(key).value = state.site[key] || '';
   }
   form.elements.namedItem('autoSlideSeconds').value = clampSeconds(state.site.autoSlideSeconds ?? 6);
@@ -2396,6 +2517,12 @@ async function saveSite(event) {
   captureUiTextLocale();
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form));
+  captureContactEditor();
+  data.contacts = contactEditorDraft.map(validContact);
+  if (!validateContacts(data.contacts)) return toast(ct('invalidContact'),true);
+  // Maintain old fields for backward compatibility with prior website releases.
+  data.contactEmail = data.contacts.find(x=>x.type==='email' && isEmailAddress(x.value))?.value || '';
+  data.instagramUrl = data.contacts.find(x=>x.type==='instagram' && contactUrl(x.target || x.value))?.target || data.contacts.find(x=>x.type==='instagram' && contactUrl(x.value))?.value || '';
   data.musicEnabled = el('siteMusicEnabled').checked;
   data.musicVolume = Math.min(100,Math.max(0,Number(data.musicVolume || 0)));
   data.accentColor = HEX_COLOR.test(String(data.accentColor)) ? data.accentColor.toUpperCase() : '#E11D48';
@@ -2755,6 +2882,8 @@ function onScroll() {
 
 function attachEvents() {
   document.addEventListener('click', (event) => {
+    const copy = event.target.closest('[data-copy-contact]');
+    if (copy) { void copyContact(copy.dataset.copyContact); return; }
     const target = event.target.closest('button, [data-close]');
     if (!target) return;
     if (target.dataset.close) return closeModal(target.dataset.close);
@@ -2830,22 +2959,72 @@ function attachEvents() {
   carouselVp.addEventListener('focusin',()=>{state.albumCarouselHover=true;});
   carouselVp.addEventListener('focusout',()=>{state.albumCarouselHover=false;postponeCarouselAuto();});
   carouselVp.addEventListener('scroll',normalizeCarouselPosition,{passive:true});
+  // Revisi 11: hold + drag anywhere on an album cover to smoothly pan.
+  // Pointer capture protects dragging outside the viewport; a movement
+  // threshold separates clicks (open album) from drags (scroll only).
+  let recentAlbumDragUntil = 0;
+  let albumInertiaFrame = 0;
+  function finishCarouselDrag(event, cancelled = false) {
+    if (!carouselDragState) return;
+    const drag = carouselDragState;
+    carouselDragState = null;
+    state.albumCarouselDrag = false;
+    carouselVp.classList.remove('is-dragging');
+    if (carouselVp.hasPointerCapture?.(drag.id)) {
+      try {carouselVp.releasePointerCapture(drag.id)} catch {}
+    }
+    if (drag.moved) {
+      recentAlbumDragUntil = performance.now()+450;
+      // A little momentum after release, but none for reduced-motion users.
+      if (!cancelled && !reducedMotion() && Math.abs(drag.velocity)>0.15) {
+        let v = Math.max(-1.4,Math.min(1.4,drag.velocity));
+        let previous=performance.now();
+        function glide(now) {
+          const dt=Math.min(32,now-previous);previous=now;
+          carouselVp.scrollLeft-=v*dt;
+          normalizeCarouselPosition();
+          v*=Math.pow(.91,dt/16);
+          if(Math.abs(v)>.025) albumInertiaFrame=requestAnimationFrame(glide);
+          else albumInertiaFrame=0;
+        }
+        albumInertiaFrame=requestAnimationFrame(glide);
+      }
+    }
+    postponeCarouselAuto();
+  }
+  carouselVp.addEventListener('dragstart',event=>event.preventDefault());
   carouselVp.addEventListener('pointerdown',event=>{
-    if (event.pointerType !== 'mouse' || state.albumsExpanded) return;
-    carouselDragState={x:event.clientX,left:carouselVp.scrollLeft,moved:false};
+    if(event.pointerType!=='mouse'||event.button!==0||state.albumsExpanded) return;
+    cancelAnimationFrame(albumInertiaFrame);albumInertiaFrame=0;
+    carouselDragState={id:event.pointerId,x:event.clientX,lastX:event.clientX,lastTime:performance.now(),left:carouselVp.scrollLeft,moved:false,velocity:0};
     state.albumCarouselDrag=true;postponeCarouselAuto();
   });
   carouselVp.addEventListener('pointermove',event=>{
-    if (!carouselDragState || event.pointerType !== 'mouse') return;
-    const distance=event.clientX-carouselDragState.x;
-    if (Math.abs(distance)>7) carouselDragState.moved=true;
-    if (carouselDragState.moved) carouselVp.scrollLeft=carouselDragState.left-distance;
+    const drag=carouselDragState;
+    if(!drag||event.pointerId!==drag.id||event.pointerType!=='mouse') return;
+    const distance=event.clientX-drag.x;
+    if(!drag.moved&&Math.abs(distance)>6) {drag.moved=true;carouselVp.classList.add('is-dragging');try {carouselVp.setPointerCapture(event.pointerId)} catch {}}
+    if(!drag.moved) return;
+    event.preventDefault();
+    const now=performance.now();
+    const dt=Math.max(1,now-drag.lastTime);
+    drag.velocity=(event.clientX-drag.lastX)/dt;
+    drag.lastX=event.clientX;drag.lastTime=now;
+    carouselVp.scrollLeft=drag.left-distance;
+    normalizeCarouselPosition();
+    // Reset drag origin when wrapping around a repeated carousel segment.
+    const expected=drag.left-distance;
+    const delta=carouselVp.scrollLeft-expected;
+    if(Math.abs(delta)>carouselSegment*.5){drag.left+=delta;}
   });
-  const endDrag=()=>{if (carouselDragState?.moved) carouselVp.dataset.recentDrag='true';carouselDragState=null;state.albumCarouselDrag=false;postponeCarouselAuto();};
-  carouselVp.addEventListener('pointerup',endDrag);
-  carouselVp.addEventListener('pointercancel',endDrag);
+  carouselVp.addEventListener('pointerup',event=>finishCarouselDrag(event));
+  carouselVp.addEventListener('pointercancel',event=>finishCarouselDrag(event,true));
+  window.addEventListener('blur',()=>finishCarouselDrag(null,true));
   carouselVp.addEventListener('click',event=>{
-    if (carouselVp.dataset.recentDrag === 'true') {event.preventDefault();event.stopImmediatePropagation();delete carouselVp.dataset.recentDrag;}
+    if(performance.now()<=recentAlbumDragUntil) {
+      event.preventDefault();event.stopImmediatePropagation();
+      recentAlbumDragUntil=0;
+    }
   },true);
   window.addEventListener('resize',()=>{if(!state.albumsExpanded)resetCarouselPosition();renderHighlights();});
   el('mobileToggle').addEventListener('click', () => {
@@ -2874,6 +3053,30 @@ function attachEvents() {
   el('adminLogout').addEventListener('click', doLogout);
   el('adminImportDemo').addEventListener('click', importDemoContent);
   el('addPhotoButton').addEventListener('click', () => openPhotoEditor());
+  el('contactShowMore').addEventListener('click',()=>openModal('contactMoreModal'));
+  el('contactAddButton').addEventListener('click',()=>{
+    captureContactEditor();
+    if (contactEditorDraft.length>=50) return toast(ct('maxContacts'),true);
+    contactEditorDraft.push(validContact({id:contactId(),type:'custom',label:'',value:'',action:'auto',target:''}));
+    renderContactEditor();
+    el('contactEditor').lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+  el('contactEditor').addEventListener('change',event=>{
+    if (!event.target.matches('[data-contact-field="type"]')) return;
+    captureContactEditor();renderContactEditor();
+  });
+  el('contactEditor').addEventListener('click',event=>{
+    const remove=event.target.closest('[data-contact-remove]');
+    const order=event.target.closest('[data-contact-order]');
+    if (!remove && !order) return;
+    captureContactEditor();
+    if (remove) contactEditorDraft.splice(Number(remove.dataset.contactRemove),1);
+    if (order) {
+      const i=Number(order.dataset.contactIndex), j=i+Number(order.dataset.contactOrder);
+      if (j>=0 && j<contactEditorDraft.length) [contactEditorDraft[i],contactEditorDraft[j]]=[contactEditorDraft[j],contactEditorDraft[i]];
+    }
+    renderContactEditor();
+  });
   el('siteForm').addEventListener('submit', saveSite);
   el('highlightForm').addEventListener('submit', saveHighlight);
   el('albumForm').addEventListener('submit', saveAlbum);
