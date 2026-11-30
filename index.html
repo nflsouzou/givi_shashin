@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="./style.css?v=20261129-revisi-09-10-v1" rel="stylesheet"/>
+<link href="./style.css?v=20261130-revisi11-v1" rel="stylesheet"/>
 <style>body.is-booting #siteShell { visibility:hidden; } .boot-screen {position:fixed;inset:0;z-index:9999;background:#0B0E14;color:#F8FAFC;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;font:700 12px/1.5 Arial,sans-serif;letter-spacing:.2em}.boot-screen__mark{height:24px;width:24px;border:2px solid var(--accent,#e11d48);transform:rotate(45deg);animation:bootSpin 1.8s ease-in-out infinite}.boot-screen span{color:#94a3b8;font-size:10px;letter-spacing:.09em}.boot-screen button{border:1px solid var(--accent,#e11d48);background:transparent;color:white;padding:10px 18px}@keyframes bootSpin{50%{transform:rotate(135deg) scale(.8)}}</style>
 </head>
 <body class="is-booting">
@@ -159,8 +159,8 @@
 </div>
 <div class="contact-section__right">
 <p data-i18n="contactBody">Punya ide pemotretan, proyek editorial, atau kolaborasi? Saya ingin mendengarnya.</p>
-<a class="contact-section__mail" href="mailto:hello@example.com" id="contactEmail"><span data-i18n="letsTalk">LET'S TALK</span> <span aria-hidden="true">↗</span></a>
-<a class="contact-section__social" href="https://www.instagram.com/" id="instagramLink" rel="noopener noreferrer" target="_blank">INSTAGRAM ↗</a>
+<div class="contact-list" id="publicContactList" aria-live="polite"></div>
+<button class="contact-show-more" id="contactShowMore" type="button" hidden><span id="contactShowMoreLabel">SHOW MORE</span><span aria-hidden="true"> ↗</span></button>
 </div>
 </div>
 </section>
@@ -185,6 +185,18 @@
 <div class="gallery-panel__scroll"><div class="masonry" id="galleryMasonry"></div><div class="gallery-empty" data-i18n="noPhotos" hidden="" id="galleryEmpty">Album ini belum memiliki foto.</div></div>
 </div>
 </div>
+
+<!-- Revisi 11: all contact methods modal (shown only when >3) -->
+<div class="modal modal--contacts" id="contactMoreModal" role="dialog" aria-modal="true" aria-labelledby="contactMoreTitle" hidden>
+  <div class="modal__backdrop" data-close="contactMoreModal"></div>
+  <div class="contact-modal__panel">
+    <button type="button" class="modal-close" data-close="contactMoreModal" aria-label="Close"><span aria-hidden="true" class="close-icon"></span></button>
+    <p class="modal-eyebrow" data-contact-i18n="moreEyebrow">CONNECT WITH ME</p>
+    <h2 id="contactMoreTitle" data-contact-i18n="allContacts">ALL CONTACTS</h2>
+    <div class="contact-list contact-list--modal" id="allContactList"></div>
+  </div>
+</div>
+
 <!-- Modal: lightbox -->
 <div aria-label="Pratinjau foto layar penuh" aria-modal="true" class="modal modal--lightbox" data-l10n-aria="Pratinjau foto layar penuh" hidden="" id="lightboxModal" role="dialog">
 <div class="lightbox">
@@ -272,7 +284,11 @@
 <div class="form-grid editor-lang-guide"><div><label for="siteUiTextLanguage"><span data-l10n="Bahasa teks website">Bahasa teks website</span></label><select id="siteUiTextLanguage"><option value="en">English</option><option value="id">Indonesia</option><option value="ja">日本語</option></select></div><p><span data-l10n="Atur teks menu, tombol, judul section, kontak, footer, dan galeri. Konten hero/album/foto tetap diedit di editor masing-masing.">Atur teks menu, tombol, judul section, kontak, footer, dan galeri. Konten hero/album/foto tetap diedit di editor masing-masing.</span></p></div>
 <div class="ui-text-fields" id="siteUiTextFields"></div>
 <div class="form-grid"><div><label for="siteBrand"><span data-l10n="Nama brand">Nama brand</span></label><input id="siteBrand" maxlength="50" name="brandName" required=""/></div><div><label for="siteBrandTagline"><span data-l10n="Tagline brand">Tagline brand</span></label><input id="siteBrandTagline" maxlength="50" name="brandTagline"/></div></div>
-<div class="form-grid"><div><label for="siteEmail"><span data-l10n="Email kontak">Email kontak</span></label><input id="siteEmail" name="contactEmail" required="" type="email"/></div><div><label for="siteInstagram"><span data-l10n="URL Instagram">URL Instagram</span></label><input id="siteInstagram" name="instagramUrl" placeholder="https://instagram.com/username" type="url"/></div></div>
+<div class="editor-divider"><span data-contact-i18n="editorHeading">CONTACT MANAGEMENT · CUSTOM LINKS</span></div>
+<p class="field-hint" data-contact-i18n="editorHint">Add contacts, choose what visitors see, and configure what happens when clicked.</p>
+<div class="contact-editor" id="contactEditor"></div>
+<button class="outline-button contact-editor__add" id="contactAddButton" type="button"><span aria-hidden="true">＋ </span><span data-contact-i18n="addContact">ADD CONTACT</span></button>
+<p class="field-hint" data-contact-i18n="editorLimit">The first 3 contacts appear publicly. More contacts are available through Show More.</p>
 <div class="editor-divider"><span><span data-l10n="PROFIL FOTOGRAFER · BAGIAN RINGKAS DI BAWAH HERO">PROFIL FOTOGRAFER · BAGIAN RINGKAS DI BAWAH HERO</span></span></div>
 <div class="form-grid"><div><label for="siteProfileName"><span data-l10n="Nama fotografer">Nama fotografer</span></label><input data-l10n-placeholder="Nama Anda" id="siteProfileName" maxlength="70" name="profileName" placeholder="Nama Anda"/></div><div><label for="siteProfileRole"><span data-l10n="Profesi / tagline singkat">Profesi / tagline singkat</span></label><input id="siteProfileRole" maxlength="90" name="profileRole" placeholder="PHOTOGRAPHER · VISUAL STORYTELLER"/></div></div>
 <label for="siteProfileBio"><span data-l10n="Bio singkat (maksimal 160 karakter)">Bio singkat (maksimal 160 karakter)</span></label><textarea data-l10n-placeholder="Ceritakan gaya dan fokus fotografi Anda secara singkat." id="siteProfileBio" maxlength="160" name="profileBio" placeholder="Ceritakan gaya dan fokus fotografi Anda secara singkat." rows="2"></textarea>
@@ -365,6 +381,6 @@
 </div>
 <audio id="ambientAudio" loop="" playsinline="" preload="none"></audio>
 <div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div>
-<script src="./app.js?v=20261129-revisi-09-10-v1" type="module"></script>
+<script src="./app.js?v=20261130-revisi11-v1" type="module"></script>
 </body>
 </html>
